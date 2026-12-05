@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pocketbench.github.io/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://pocketbench.github.io/</loc><lastmod>2026-12-05</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-acquario/</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-artificiere/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-briscola/</loc><lastmod>2026-11-18</lastmod></url>
@@ -32,4 +32,10 @@
   <url><loc>https://pocketbench.github.io/pwa-tavolozza/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-tombola/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-tris/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://pocketbench.github.io/giochi/acquario-amico/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pocketbench.github.io/giochi/acquario-realistico/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pocketbench.github.io/giochi/gioco-ingranaggi/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pocketbench.github.io/giochi/scopa-online/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pocketbench.github.io/raccolte/giochi-di-carte/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://pocketbench.github.io/raccolte/giochi-educativi/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>

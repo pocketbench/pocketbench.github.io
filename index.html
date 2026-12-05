@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Pocketbench · Giochi</title>
+    <title>Giochi gratis online da giocare nel browser | Pocketbench</title>
     <meta name="description" content="Giochi da aprire nel browser o da installare su telefono e tablet. Funzionano anche senza connessione." />
     <link rel="canonical" href="https://pocketbench.github.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pocketbench" />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:title" content="Pocketbench · Giochi" />
+    <meta property="og:title" content="Giochi gratis online da giocare nel browser | Pocketbench" />
     <meta property="og:description" content="Giochi da aprire nel browser o da installare su telefono e tablet. Funzionano anche senza connessione." />
     <meta property="og:url" content="https://pocketbench.github.io/" />
     <meta property="og:image" content="https://pocketbench.github.io/og-image.png" />
@@ -30,7 +30,9 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-header,main,footer,.filters{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+header,main,footer,.filters,.collections{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.collections{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding-top:8px;padding-bottom:8px}
+.collections a{color:var(--ink);text-underline-offset:.2em}
 header{padding-top:32px;padding-bottom:8px;display:flex;align-items:center;gap:16px}
 header svg{flex:none;width:56px;height:56px;border-radius:14px}
 h1{margin:0;font-size:1.65rem;line-height:1.2}
@@ -103,6 +105,10 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         <p class="lead">Giochi da aprire nel browser o da installare su telefono e tablet. Funzionano anche senza connessione.</p>
       </div>
     </header>
+    <nav class="collections" aria-label="Raccolte di giochi">
+      <a href="/raccolte/giochi-di-carte/">Giochi di carte online</a>
+      <a href="/raccolte/giochi-educativi/">Giochi educativi online</a>
+    </nav>
     <div class="install">
       <details id="installa">
         <summary>Come installare un gioco sul tuo dispositivo</summary>
@@ -150,6 +156,8 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="text">
             <h2>Acquario Amico</h2>
             <p>Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte.</p>
+            <p><a href="/giochi/acquario-amico/">Acquario Amico, un acquario virtuale illustrato</a></p>
+            <p><a href="/giochi/acquario-realistico/">Acquario Realistico, un acquario virtuale con piante fotografiche</a></p>
             <p class="tags">Rompicapo</p>
             <div class="row">
               <a class="open" href="pwa-acquario/" aria-label="Apri Acquario Amico">Illustrato</a>
@@ -404,6 +412,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="text">
             <h2>Officina degli Ingranaggi</h2>
             <p>Ruote dentate, velocità e forza: la meccanica per bambini, livelli infiniti.</p>
+            <p><a href="/giochi/gioco-ingranaggi/">Gioco degli ingranaggi online</a></p>
             <p class="tags">Rompicapo</p>
             <div class="row">
               <a class="open" href="pwa-ingranaggi/" aria-label="Apri Officina degli Ingranaggi">Apri</a>
@@ -703,6 +712,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="text">
             <h2>Scopa Amica</h2>
             <p>La scopa con un compagno simpatico che ti insegna a giocare e a contare.</p>
+            <p><a href="/giochi/scopa-online/">Scopa online contro il computer</a></p>
             <p class="tags">Carte · Multigiocatore</p>
             <div class="row">
               <a class="open" href="pwa-scopa/" aria-label="Apri Scopa Amica">Apri</a>
