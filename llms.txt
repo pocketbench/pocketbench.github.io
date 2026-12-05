@@ -6,7 +6,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Giochi
 
-- [Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/): Ricomponi quattro case, dal bilocale alla casa con giardino. (Rompicapo)
+- [Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/): Ricomponi piantine in due città e genera sfide senza fine. (Rompicapo)
 - [Acquario Amico](https://pocketbench.github.io/pwa-acquario/): Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte. (Rompicapo)
 - [Artificiere Amico](https://pocketbench.github.io/pwa-artificiere/): Evita le mine: un compagno simpatico ti insegna a ragionare. (Rompicapo)
 - [Briscola Amica](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
