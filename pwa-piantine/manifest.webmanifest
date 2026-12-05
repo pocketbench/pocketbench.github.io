@@ -1,0 +1,36 @@
+{
+  "name": "Casa a Pezzi",
+  "short_name": "Casa a Pezzi",
+  "description": "Ricomponi quattro case, dal bilocale alla casa con giardino.",
+  "lang": "it",
+  "id": "./",
+  "categories": [
+    "games"
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f3e9",
+  "theme_color": "#214e47",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

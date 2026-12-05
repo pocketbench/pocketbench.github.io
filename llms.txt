@@ -6,6 +6,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Giochi
 
+- [Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/): Ricomponi quattro case, dal bilocale alla casa con giardino. (Rompicapo)
 - [Acquario Amico](https://pocketbench.github.io/pwa-acquario/): Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte. (Rompicapo)
 - [Artificiere Amico](https://pocketbench.github.io/pwa-artificiere/): Evita le mine: un compagno simpatico ti insegna a ragionare. (Rompicapo)
 - [Briscola Amica](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
@@ -40,6 +41,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Raccolte e schede
 
+- [Casa a Pezzi, puzzle di piantine](https://pocketbench.github.io/giochi/casa-a-pezzi/): Ricomponi le piantine di quattro case in due percorsi, da 4 a 10 pezzi. Gioca nel browser, anche su iPad.
 - [Acquario Amico, un acquario virtuale illustrato](https://pocketbench.github.io/giochi/acquario-amico/): Allestisci un acquario virtuale nel browser. Dai da mangiare ai pesci, pulisci le alghe e aggiungi piante e arredi. Si gioca gratis e senza fretta.
 - [Acquario Realistico, un acquario virtuale con piante fotografiche](https://pocketbench.github.io/giochi/acquario-realistico/): Cura un acquario virtuale nel browser con piante ottenute da fotografie. Dai da mangiare ai pesci e osserva le piante muoversi nella corrente.
 - [Gioco degli ingranaggi online](https://pocketbench.github.io/giochi/gioco-ingranaggi/): Collega ruote dentate per far girare una macchina o sollevare un peso. Un gioco gratuito nel browser dai 5 anni, con sfide di meccanica.
@@ -53,6 +55,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Optional
 
+- [Informativa sulla privacy di Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/privacy.html)
 - [Informativa sulla privacy di Acquario Amico](https://pocketbench.github.io/pwa-acquario/privacy.html)
 - [Informativa sulla privacy di Artificiere Amico](https://pocketbench.github.io/pwa-artificiere/privacy.html)
 - [Informativa sulla privacy di Briscola Amica](https://pocketbench.github.io/pwa-briscola/privacy.html)
