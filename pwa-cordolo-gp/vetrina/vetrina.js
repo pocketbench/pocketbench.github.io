@@ -3,7 +3,7 @@
 
   const views = {
     fixed: {
-      image: 'dall-alto.jpg', alt: 'Quattro monoposto affrontano una curva di Valle Verde, viste dall’alto.',
+      image: 'dall-alto.jpg', alt: 'Quattro monoposto sul rettilineo di Valle Verde, viste dall’alto.',
       caption: 'La mappa mantiene lo stesso orientamento, anche quando cambi direzione.',
     },
     follow: {
