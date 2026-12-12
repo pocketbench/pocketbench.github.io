@@ -79,7 +79,7 @@ h2{margin:0;font-size:1.15rem;line-height:1.25}
 .filters .multi[aria-pressed=true]::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .filters button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .app[hidden]{display:none}
-.filters[hidden]{display:none}
+.filters[inert]{visibility:hidden}
 .row{display:flex;justify-content:flex-end;margin-top:12px}
 .open{flex:none;padding:8px 22px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;text-decoration:none}
 .open:hover{filter:brightness(1.08)}
@@ -96,6 +96,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .consent button.yes{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media (prefers-reduced-motion:reduce){.nav{transition:none}}
 </style>
+    <noscript><style>#filtri{display:none}</style></noscript>
   </head>
   <body>
     <header>
@@ -111,6 +112,15 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </nav>
     <div class="install">
       <details id="installa">
+        <script>
+          (() => {
+            const details = document.currentScript.parentElement;
+            const android = /Android/.test(navigator.userAgent);
+            const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            details.dataset.device = android ? 'android' : ios ? 'ios' : 'desktop';
+            details.open = details.dataset.device === 'ios';
+          })();
+        </script>
         <summary>Come installare un gioco sul tuo dispositivo</summary>
         <p>Si installa ogni gioco, non questa pagina: aprilo con «Apri» e poi segui i passi del tuo dispositivo.</p>
         <table>
@@ -122,7 +132,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
         </table>
       </details>
     </div>
-    <div class="filters" id="filtri" role="group" aria-label="Filtra i giochi" hidden>
+    <div class="filters" id="filtri" role="group" aria-label="Filtra i giochi" inert>
       <div class="cats" role="group" aria-label="Categoria">
         <button type="button" data-categoria="" aria-pressed="true">Tutti</button>
         <button type="button" data-categoria="carte" aria-pressed="false">Carte</button>
@@ -143,7 +153,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-piantine" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Casa a Pezzi">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-piantine-1.jpg" width="1280" height="720" alt="Casa a Pezzi: partita in corso"></li>
+            <li><img src="vetrina/pwa-piantine-1.jpg" width="1280" height="720" alt="Casa a Pezzi: partita in corso" fetchpriority="high"></li>
             <li><img src="vetrina/pwa-piantine-2.jpg" width="1280" height="720" alt="Casa a Pezzi: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-piantine-3.jpg" width="1280" height="720" alt="Casa a Pezzi: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -152,7 +162,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-piantine/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-piantine/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Casa a Pezzi</h2>
             <p>Ricomponi case su più piani, ville e corti in tre città.</p>
@@ -167,7 +177,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-acquario" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Acquario Amico">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-acquario-1.jpg" width="1280" height="720" alt="Acquario Amico: partita in corso"></li>
+            <li><img src="vetrina/pwa-acquario-1.jpg" width="1280" height="720" alt="Acquario Amico: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-acquario-2.jpg" width="1280" height="720" alt="Acquario Amico: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-acquario-3.jpg" width="1280" height="720" alt="Acquario Amico: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -176,7 +186,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-acquario/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-acquario/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Acquario Amico</h2>
             <p>Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte.</p>
@@ -193,7 +203,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-artificiere" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Artificiere Amico">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-artificiere-1.jpg" width="1280" height="720" alt="Artificiere Amico: partita in corso"></li>
+            <li><img src="vetrina/pwa-artificiere-1.jpg" width="1280" height="720" alt="Artificiere Amico: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-artificiere-2.jpg" width="1280" height="720" alt="Artificiere Amico: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-artificiere-3.jpg" width="1280" height="720" alt="Artificiere Amico: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -202,7 +212,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-artificiere/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-artificiere/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Artificiere Amico</h2>
             <p>Evita le mine: un compagno simpatico ti insegna a ragionare.</p>
@@ -216,7 +226,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-briscola" data-category="carte" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Briscola Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-briscola-1.jpg" width="1280" height="720" alt="Briscola Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-briscola-1.jpg" width="1280" height="720" alt="Briscola Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-briscola-2.jpg" width="1280" height="720" alt="Briscola Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-briscola-3.jpg" width="1280" height="720" alt="Briscola Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -225,7 +235,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-briscola/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-briscola/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Briscola Amica</h2>
             <p>La briscola con un compagno simpatico che ti insegna a giocare e a contare.</p>
@@ -239,7 +249,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-capomastro" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Il Capomastro">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-capomastro-1.jpg" width="1280" height="720" alt="Il Capomastro: partita in corso"></li>
+            <li><img src="vetrina/pwa-capomastro-1.jpg" width="1280" height="720" alt="Il Capomastro: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-capomastro-2.jpg" width="1280" height="720" alt="Il Capomastro: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-capomastro-3.jpg" width="1280" height="720" alt="Il Capomastro: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -248,7 +258,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-capomastro/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-capomastro/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Il Capomastro</h2>
             <p>Progetta travi in legno e prova il carico: il calcolo vero, livelli infiniti.</p>
@@ -262,7 +272,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-chi-sara" data-category="deduzione" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Chi Sarà?">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-chi-sara-1.jpg" width="1280" height="720" alt="Chi Sarà?: partita in corso"></li>
+            <li><img src="vetrina/pwa-chi-sara-1.jpg" width="1280" height="720" alt="Chi Sarà?: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-chi-sara-2.jpg" width="1280" height="720" alt="Chi Sarà?: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-chi-sara-3.jpg" width="1280" height="720" alt="Chi Sarà?: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -271,7 +281,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-chi-sara/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-chi-sara/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Chi Sarà?</h2>
             <p>Scopri chi è con domande sì/no e impara a ragionare con le probabilità.</p>
@@ -285,7 +295,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-cordolo-gp" data-category="riflessi" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Cordolo GP">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-cordolo-gp-1.jpg" width="1280" height="720" alt="Cordolo GP: partita in corso"></li>
+            <li><img src="vetrina/pwa-cordolo-gp-1.jpg" width="1280" height="720" alt="Cordolo GP: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-cordolo-gp-2.jpg" width="1280" height="720" alt="Cordolo GP: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-cordolo-gp-3.jpg" width="1280" height="720" alt="Cordolo GP: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -294,7 +304,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-cordolo-gp/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-cordolo-gp/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Cordolo GP</h2>
             <p>Corse arcade di monoposto, a tempo o contro tre avversari.</p>
@@ -309,7 +319,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-corsa-a-casa" data-category="da-tavolo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Corsa a Casa">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-corsa-a-casa-1.jpg" width="1280" height="720" alt="Corsa a Casa: partita in corso"></li>
+            <li><img src="vetrina/pwa-corsa-a-casa-1.jpg" width="1280" height="720" alt="Corsa a Casa: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-corsa-a-casa-2.jpg" width="1280" height="720" alt="Corsa a Casa: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-corsa-a-casa-3.jpg" width="1280" height="720" alt="Corsa a Casa: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -318,7 +328,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-corsa-a-casa/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-corsa-a-casa/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Corsa a Casa</h2>
             <p>Dado e pedine: porta le tue quattro pedine a casa, con un compagno simpatico.</p>
@@ -332,7 +342,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-cuccioli" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Cucciolo Amico">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-cuccioli-1.jpg" width="1280" height="720" alt="Cucciolo Amico: partita in corso"></li>
+            <li><img src="vetrina/pwa-cuccioli-1.jpg" width="1280" height="720" alt="Cucciolo Amico: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-cuccioli-2.jpg" width="1280" height="720" alt="Cucciolo Amico: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-cuccioli-3.jpg" width="1280" height="720" alt="Cucciolo Amico: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -341,7 +351,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-cuccioli/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-cuccioli/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Cucciolo Amico</h2>
             <p>Un cucciolo di cane o di gatto da curare con calma. Niente sconfitte.</p>
@@ -355,7 +365,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-dama" data-category="da-tavolo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Dama Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-dama-1.jpg" width="1280" height="720" alt="Dama Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-dama-1.jpg" width="1280" height="720" alt="Dama Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-dama-2.jpg" width="1280" height="720" alt="Dama Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-dama-3.jpg" width="1280" height="720" alt="Dama Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -364,7 +374,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-dama/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-dama/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Dama Amica</h2>
             <p>Dama italiana e inglese con un compagno simpatico che ti insegna a giocare.</p>
@@ -378,7 +388,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-domande-da-raccontare" data-category="ricordi" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Domande da Raccontare">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-domande-da-raccontare-1.jpg" width="1280" height="720" alt="Domande da Raccontare: partita in corso"></li>
+            <li><img src="vetrina/pwa-domande-da-raccontare-1.jpg" width="1280" height="720" alt="Domande da Raccontare: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-domande-da-raccontare-2.jpg" width="1280" height="720" alt="Domande da Raccontare: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-domande-da-raccontare-3.jpg" width="1280" height="720" alt="Domande da Raccontare: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -387,7 +397,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-domande-da-raccontare/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-domande-da-raccontare/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Domande da Raccontare</h2>
             <p>Carte-domanda per chiacchierare insieme, grandi e piccoli, senza punteggio.</p>
@@ -401,7 +411,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-flotta" data-category="deduzione" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Flotta Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-flotta-1.jpg" width="1280" height="720" alt="Flotta Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-flotta-1.jpg" width="1280" height="720" alt="Flotta Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-flotta-2.jpg" width="1280" height="720" alt="Flotta Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-flotta-3.jpg" width="1280" height="720" alt="Flotta Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -410,7 +420,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-flotta/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-flotta/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Flotta Amica</h2>
             <p>Affonda la flotta nemica: un compagno simpatico ti insegna a ragionare.</p>
@@ -424,7 +434,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-griglia" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Griglia Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-griglia-1.jpg" width="1280" height="720" alt="Griglia Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-griglia-1.jpg" width="1280" height="720" alt="Griglia Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-griglia-2.jpg" width="1280" height="720" alt="Griglia Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-griglia-3.jpg" width="1280" height="720" alt="Griglia Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -433,7 +443,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-griglia/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-griglia/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Griglia Amica</h2>
             <p>Il rompicapo dei numeri 1-9 con un compagno che ti insegna le tecniche.</p>
@@ -447,7 +457,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-ingranaggi" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Officina degli Ingranaggi">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-ingranaggi-1.jpg" width="1280" height="720" alt="Officina degli Ingranaggi: partita in corso"></li>
+            <li><img src="vetrina/pwa-ingranaggi-1.jpg" width="1280" height="720" alt="Officina degli Ingranaggi: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-ingranaggi-2.jpg" width="1280" height="720" alt="Officina degli Ingranaggi: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-ingranaggi-3.jpg" width="1280" height="720" alt="Officina degli Ingranaggi: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -456,7 +466,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-ingranaggi/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-ingranaggi/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Officina degli Ingranaggi</h2>
             <p>Ruote dentate, velocità e forza: la meccanica per bambini, livelli infiniti.</p>
@@ -471,7 +481,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-memory-game" data-category="carte" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Memory Famiglie">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-memory-game-1.jpg" width="1280" height="720" alt="Memory Famiglie: partita in corso"></li>
+            <li><img src="vetrina/pwa-memory-game-1.jpg" width="1280" height="720" alt="Memory Famiglie: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-memory-game-2.jpg" width="1280" height="720" alt="Memory Famiglie: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-memory-game-3.jpg" width="1280" height="720" alt="Memory Famiglie: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -480,7 +490,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-memory-game/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-memory-game/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Memory Famiglie</h2>
             <p>Gioco delle coppie a carte: animali, vegetali, veicoli e aerei.</p>
@@ -494,7 +504,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-meta-specchio" data-category="spazio" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Metà Specchio">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-meta-specchio-1.jpg" width="1280" height="720" alt="Metà Specchio: partita in corso"></li>
+            <li><img src="vetrina/pwa-meta-specchio-1.jpg" width="1280" height="720" alt="Metà Specchio: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-meta-specchio-2.jpg" width="1280" height="720" alt="Metà Specchio: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-meta-specchio-3.jpg" width="1280" height="720" alt="Metà Specchio: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -503,7 +513,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-meta-specchio/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-meta-specchio/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Metà Specchio</h2>
             <p>Colora l'altra metà come allo specchio: figure per tutte le età.</p>
@@ -517,7 +527,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-mosaico" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Mosaico Amico">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-mosaico-1.jpg" width="1280" height="720" alt="Mosaico Amico: partita in corso"></li>
+            <li><img src="vetrina/pwa-mosaico-1.jpg" width="1280" height="720" alt="Mosaico Amico: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-mosaico-2.jpg" width="1280" height="720" alt="Mosaico Amico: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-mosaico-3.jpg" width="1280" height="720" alt="Mosaico Amico: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -526,7 +536,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-mosaico/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-mosaico/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Mosaico Amico</h2>
             <p>Il puzzle a mosaico da 3 anni in su, con difficoltà che si adatta a te.</p>
@@ -540,7 +550,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-occhio-lampo" data-category="carte" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Occhio Lampo">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-occhio-lampo-1.jpg" width="1280" height="720" alt="Occhio Lampo: partita in corso"></li>
+            <li><img src="vetrina/pwa-occhio-lampo-1.jpg" width="1280" height="720" alt="Occhio Lampo: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-occhio-lampo-2.jpg" width="1280" height="720" alt="Occhio Lampo: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-occhio-lampo-3.jpg" width="1280" height="720" alt="Occhio Lampo: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -549,7 +559,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-occhio-lampo/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-occhio-lampo/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Occhio Lampo</h2>
             <p>Trova la figura uguale su due carte: bambini e grandi alla pari.</p>
@@ -563,7 +573,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-officina-circuiti" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Officina dei Circuiti">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-officina-circuiti-1.jpg" width="1280" height="720" alt="Officina dei Circuiti: partita in corso"></li>
+            <li><img src="vetrina/pwa-officina-circuiti-1.jpg" width="1280" height="720" alt="Officina dei Circuiti: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-officina-circuiti-2.jpg" width="1280" height="720" alt="Officina dei Circuiti: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-officina-circuiti-3.jpg" width="1280" height="720" alt="Officina dei Circuiti: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -572,7 +582,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-officina-circuiti/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-officina-circuiti/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Officina dei Circuiti</h2>
             <p>Monta circuiti, comanda luci e trova guasti in quattro percorsi infiniti.</p>
@@ -586,7 +596,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-officina-3d" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Officina 3D">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-officina-3d-1.jpg" width="1280" height="720" alt="Officina 3D: partita in corso"></li>
+            <li><img src="vetrina/pwa-officina-3d-1.jpg" width="1280" height="720" alt="Officina 3D: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-officina-3d-2.jpg" width="1280" height="720" alt="Officina 3D: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-officina-3d-3.jpg" width="1280" height="720" alt="Officina 3D: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -595,7 +605,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-officina-3d/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-officina-3d/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Officina 3D</h2>
             <p>Esplora le stanze, monta comandi e collauda l’impianto virtuale della casa.</p>
@@ -609,7 +619,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-ordine-cucina" data-category="cooperativi" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Ordine in Cucina">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-ordine-cucina-1.jpg" width="1280" height="720" alt="Ordine in Cucina: partita in corso"></li>
+            <li><img src="vetrina/pwa-ordine-cucina-1.jpg" width="1280" height="720" alt="Ordine in Cucina: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-ordine-cucina-2.jpg" width="1280" height="720" alt="Ordine in Cucina: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-ordine-cucina-3.jpg" width="1280" height="720" alt="Ordine in Cucina: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -618,7 +628,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-ordine-cucina/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-ordine-cucina/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Ordine in Cucina</h2>
             <p>Uno legge la comanda, l'altro cucina: giocate in squadra, grandi e piccoli.</p>
@@ -632,7 +642,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-palloncini-giusti" data-category="riflessi" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Palloncini Giusti">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-palloncini-giusti-1.jpg" width="1280" height="720" alt="Palloncini Giusti: partita in corso"></li>
+            <li><img src="vetrina/pwa-palloncini-giusti-1.jpg" width="1280" height="720" alt="Palloncini Giusti: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-palloncini-giusti-2.jpg" width="1280" height="720" alt="Palloncini Giusti: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-palloncini-giusti-3.jpg" width="1280" height="720" alt="Palloncini Giusti: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -641,7 +651,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-palloncini-giusti/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-palloncini-giusti/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Palloncini Giusti</h2>
             <p>Tocca solo i palloncini giusti e lascia volare gli altri: tutte le età.</p>
@@ -655,7 +665,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-parole-in-agguato" data-category="parole" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Parole in Agguato">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-parole-in-agguato-1.jpg" width="1280" height="720" alt="Parole in Agguato: partita in corso"></li>
+            <li><img src="vetrina/pwa-parole-in-agguato-1.jpg" width="1280" height="720" alt="Parole in Agguato: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-parole-in-agguato-2.jpg" width="1280" height="720" alt="Parole in Agguato: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-parole-in-agguato-3.jpg" width="1280" height="720" alt="Parole in Agguato: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -664,7 +674,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-parole-in-agguato/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-parole-in-agguato/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Parole in Agguato</h2>
             <p>Trova le parole nascoste tra le lettere: ognuno al suo livello, tutte le età.</p>
@@ -678,7 +688,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-piega-su-piega" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Piega su Piega">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-piega-su-piega-1.jpg" width="1280" height="720" alt="Piega su Piega: partita in corso"></li>
+            <li><img src="vetrina/pwa-piega-su-piega-1.jpg" width="1280" height="720" alt="Piega su Piega: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-piega-su-piega-2.jpg" width="1280" height="720" alt="Piega su Piega: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-piega-su-piega-3.jpg" width="1280" height="720" alt="Piega su Piega: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -687,7 +697,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-piega-su-piega/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-piega-su-piega/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Piega su Piega</h2>
             <p>Piega il foglio fino a ottenere la figura: rompicapo di carta infiniti.</p>
@@ -701,7 +711,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-piu-o-meno" data-category="numeri" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Più o Meno?">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-piu-o-meno-1.jpg" width="1280" height="720" alt="Più o Meno?: partita in corso"></li>
+            <li><img src="vetrina/pwa-piu-o-meno-1.jpg" width="1280" height="720" alt="Più o Meno?: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-piu-o-meno-2.jpg" width="1280" height="720" alt="Più o Meno?: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-piu-o-meno-3.jpg" width="1280" height="720" alt="Più o Meno?: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -710,7 +720,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-piu-o-meno/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-piu-o-meno/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Più o Meno?</h2>
             <p>Quale carta ha più oggetti? Colpo d'occhio e numeri, ognuno al suo livello.</p>
@@ -724,7 +734,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-quattro" data-category="da-tavolo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Quattro in Fila">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-quattro-1.jpg" width="1280" height="720" alt="Quattro in Fila: partita in corso"></li>
+            <li><img src="vetrina/pwa-quattro-1.jpg" width="1280" height="720" alt="Quattro in Fila: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-quattro-2.jpg" width="1280" height="720" alt="Quattro in Fila: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-quattro-3.jpg" width="1280" height="720" alt="Quattro in Fila: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -733,7 +743,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-quattro/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-quattro/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Quattro in Fila</h2>
             <p>Allinea quattro dischi: un compagno simpatico ti insegna a giocare.</p>
@@ -747,7 +757,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-scopa" data-category="carte" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Scopa Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-scopa-1.jpg" width="1280" height="720" alt="Scopa Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-scopa-1.jpg" width="1280" height="720" alt="Scopa Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-scopa-2.jpg" width="1280" height="720" alt="Scopa Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-scopa-3.jpg" width="1280" height="720" alt="Scopa Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -756,7 +766,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-scopa/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-scopa/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Scopa Amica</h2>
             <p>La scopa con un compagno simpatico che ti insegna a giocare e a contare.</p>
@@ -771,7 +781,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-segno-dopo-segno" data-category="spazio" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Segno dopo Segno">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-segno-dopo-segno-1.jpg" width="1280" height="720" alt="Segno dopo Segno: partita in corso"></li>
+            <li><img src="vetrina/pwa-segno-dopo-segno-1.jpg" width="1280" height="720" alt="Segno dopo Segno: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-segno-dopo-segno-2.jpg" width="1280" height="720" alt="Segno dopo Segno: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-segno-dopo-segno-3.jpg" width="1280" height="720" alt="Segno dopo Segno: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -780,7 +790,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-segno-dopo-segno/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-segno-dopo-segno/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Segno dopo Segno</h2>
             <p>Impara a disegnare dalle forme base agli oggetti, livelli infiniti.</p>
@@ -794,7 +804,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-serie-amica" data-category="rompicapo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Serie Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-serie-amica-1.jpg" width="1280" height="720" alt="Serie Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-serie-amica-1.jpg" width="1280" height="720" alt="Serie Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-serie-amica-2.jpg" width="1280" height="720" alt="Serie Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-serie-amica-3.jpg" width="1280" height="720" alt="Serie Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -803,7 +813,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-serie-amica/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-serie-amica/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Serie Amica</h2>
             <p>Completa la serie di figure: bambini e grandi, ognuno al suo livello.</p>
@@ -817,7 +827,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-suoni-in-fila" data-category="suoni" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Suoni in Fila">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-suoni-in-fila-1.jpg" width="1280" height="720" alt="Suoni in Fila: partita in corso"></li>
+            <li><img src="vetrina/pwa-suoni-in-fila-1.jpg" width="1280" height="720" alt="Suoni in Fila: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-suoni-in-fila-2.jpg" width="1280" height="720" alt="Suoni in Fila: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-suoni-in-fila-3.jpg" width="1280" height="720" alt="Suoni in Fila: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -826,7 +836,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-suoni-in-fila/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-suoni-in-fila/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Suoni in Fila</h2>
             <p>Ascolta la sequenza di note e ripetila: ognuno al suo livello, grandi e piccoli.</p>
@@ -840,7 +850,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-tavolozza" data-category="rompicapo" data-multiplayer="no">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Tavolozza">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-tavolozza-1.jpg" width="1280" height="720" alt="Tavolozza: partita in corso"></li>
+            <li><img src="vetrina/pwa-tavolozza-1.jpg" width="1280" height="720" alt="Tavolozza: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-tavolozza-2.jpg" width="1280" height="720" alt="Tavolozza: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-tavolozza-3.jpg" width="1280" height="720" alt="Tavolozza: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -849,7 +859,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-tavolozza/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-tavolozza/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Tavolozza</h2>
             <p>Mescola colori veri e ottieni quello che vedi: lezioni e livelli infiniti.</p>
@@ -863,7 +873,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-tombola" data-category="da-tavolo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Tombola Amica">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-tombola-1.jpg" width="1280" height="720" alt="Tombola Amica: partita in corso"></li>
+            <li><img src="vetrina/pwa-tombola-1.jpg" width="1280" height="720" alt="Tombola Amica: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-tombola-2.jpg" width="1280" height="720" alt="Tombola Amica: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-tombola-3.jpg" width="1280" height="720" alt="Tombola Amica: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -872,7 +882,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-tombola/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-tombola/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Tombola Amica</h2>
             <p>La tombola in famiglia con un compagno che ti mostra quanto ti manca.</p>
@@ -886,7 +896,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <article class="app" id="pwa-tris" data-category="da-tavolo" data-multiplayer="si">
         <div class="shots" role="group" aria-roledescription="carosello" aria-label="Schermate di Tris Amico">
           <ul class="track" tabindex="0">
-            <li><img src="vetrina/pwa-tris-1.jpg" width="1280" height="720" alt="Tris Amico: partita in corso"></li>
+            <li><img src="vetrina/pwa-tris-1.jpg" width="1280" height="720" alt="Tris Amico: partita in corso" loading="lazy"></li>
             <li><img src="vetrina/pwa-tris-2.jpg" width="1280" height="720" alt="Tris Amico: menu iniziale" loading="lazy"></li>
             <li><img src="vetrina/pwa-tris-3.jpg" width="1280" height="720" alt="Tris Amico: regolazioni di usabilità" loading="lazy"></li>
           </ul>
@@ -895,7 +905,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
           <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
         <div class="info">
-          <img class="icon" src="pwa-tris/icons/icon-192.png" width="72" height="72" alt="">
+          <img class="icon" src="pwa-tris/icons/icon-192.png" width="72" height="72" alt="" loading="lazy">
           <div class="text">
             <h2>Tris Amico</h2>
             <p>Il tris con un compagno simpatico che ti insegna a giocare.</p>
@@ -911,11 +921,9 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
       <div>Informativa sulla privacy dei giochi: <a href="pwa-piantine/privacy.html">Casa a Pezzi</a> · <a href="pwa-acquario/privacy.html">Acquario Amico</a> · <a href="pwa-artificiere/privacy.html">Artificiere Amico</a> · <a href="pwa-briscola/privacy.html">Briscola Amica</a> · <a href="pwa-capomastro/privacy.html">Il Capomastro</a> · <a href="pwa-chi-sara/privacy.html">Chi Sarà?</a> · <a href="pwa-corsa-a-casa/privacy.html">Corsa a Casa</a> · <a href="pwa-cuccioli/privacy.html">Cucciolo Amico</a> · <a href="pwa-dama/privacy.html">Dama Amica</a> · <a href="pwa-domande-da-raccontare/privacy.html">Domande da Raccontare</a> · <a href="pwa-flotta/privacy.html">Flotta Amica</a> · <a href="pwa-griglia/privacy.html">Griglia Amica</a> · <a href="pwa-ingranaggi/privacy.html">Officina degli Ingranaggi</a> · <a href="pwa-memory-game/privacy.html">Memory Famiglie</a> · <a href="pwa-meta-specchio/privacy.html">Metà Specchio</a> · <a href="pwa-mosaico/privacy.html">Mosaico Amico</a> · <a href="pwa-occhio-lampo/privacy.html">Occhio Lampo</a> · <a href="pwa-officina-circuiti/privacy.html">Officina dei Circuiti</a> · <a href="pwa-officina-3d/privacy.html">Officina 3D</a> · <a href="pwa-ordine-cucina/privacy.html">Ordine in Cucina</a> · <a href="pwa-palloncini-giusti/privacy.html">Palloncini Giusti</a> · <a href="pwa-parole-in-agguato/privacy.html">Parole in Agguato</a> · <a href="pwa-piega-su-piega/privacy.html">Piega su Piega</a> · <a href="pwa-piu-o-meno/privacy.html">Più o Meno?</a> · <a href="pwa-quattro/privacy.html">Quattro in Fila</a> · <a href="pwa-scopa/privacy.html">Scopa Amica</a> · <a href="pwa-segno-dopo-segno/privacy.html">Segno dopo Segno</a> · <a href="pwa-serie-amica/privacy.html">Serie Amica</a> · <a href="pwa-suoni-in-fila/privacy.html">Suoni in Fila</a> · <a href="pwa-tavolozza/privacy.html">Tavolozza</a> · <a href="pwa-tombola/privacy.html">Tombola Amica</a> · <a href="pwa-tris/privacy.html">Tris Amico</a></div>
     </footer>
     <script>
-const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const android = /Android/.test(navigator.userAgent);
-const riga = document.querySelector('.install tr[data-device="' + (ios ? 'ios' : android ? 'android' : 'desktop') + '"]');
-if (riga) riga.classList.add('mine');
-if (ios) document.getElementById('installa')?.setAttribute('open', '');
+const installDevice = document.getElementById('installa')?.dataset.device;
+const installRow = document.querySelector('.install tr[data-device="' + installDevice + '"]');
+if (installRow) installRow.classList.add('mine');
 const filtri = { categoria: '', multi: false };
 const applica = () => {
   for (const app of document.querySelectorAll('.app')) {
@@ -924,7 +932,6 @@ const applica = () => {
 };
 const barra = document.getElementById('filtri');
 if (barra) {
-  barra.hidden = false;
   barra.addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -935,6 +942,7 @@ if (barra) {
     }
     applica();
   });
+  barra.inert = false;
 }
 for (const box of document.querySelectorAll('.shots')) {
   const track = box.querySelector('.track');
