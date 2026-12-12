@@ -909,12 +909,7 @@ footer button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </main>
     <footer>
       <div>Informativa sulla privacy dei giochi: <a href="pwa-piantine/privacy.html">Casa a Pezzi</a> · <a href="pwa-acquario/privacy.html">Acquario Amico</a> · <a href="pwa-artificiere/privacy.html">Artificiere Amico</a> · <a href="pwa-briscola/privacy.html">Briscola Amica</a> · <a href="pwa-capomastro/privacy.html">Il Capomastro</a> · <a href="pwa-chi-sara/privacy.html">Chi Sarà?</a> · <a href="pwa-corsa-a-casa/privacy.html">Corsa a Casa</a> · <a href="pwa-cuccioli/privacy.html">Cucciolo Amico</a> · <a href="pwa-dama/privacy.html">Dama Amica</a> · <a href="pwa-domande-da-raccontare/privacy.html">Domande da Raccontare</a> · <a href="pwa-flotta/privacy.html">Flotta Amica</a> · <a href="pwa-griglia/privacy.html">Griglia Amica</a> · <a href="pwa-ingranaggi/privacy.html">Officina degli Ingranaggi</a> · <a href="pwa-memory-game/privacy.html">Memory Famiglie</a> · <a href="pwa-meta-specchio/privacy.html">Metà Specchio</a> · <a href="pwa-mosaico/privacy.html">Mosaico Amico</a> · <a href="pwa-occhio-lampo/privacy.html">Occhio Lampo</a> · <a href="pwa-officina-circuiti/privacy.html">Officina dei Circuiti</a> · <a href="pwa-officina-3d/privacy.html">Officina 3D</a> · <a href="pwa-ordine-cucina/privacy.html">Ordine in Cucina</a> · <a href="pwa-palloncini-giusti/privacy.html">Palloncini Giusti</a> · <a href="pwa-parole-in-agguato/privacy.html">Parole in Agguato</a> · <a href="pwa-piega-su-piega/privacy.html">Piega su Piega</a> · <a href="pwa-piu-o-meno/privacy.html">Più o Meno?</a> · <a href="pwa-quattro/privacy.html">Quattro in Fila</a> · <a href="pwa-scopa/privacy.html">Scopa Amica</a> · <a href="pwa-segno-dopo-segno/privacy.html">Segno dopo Segno</a> · <a href="pwa-serie-amica/privacy.html">Serie Amica</a> · <a href="pwa-suoni-in-fila/privacy.html">Suoni in Fila</a> · <a href="pwa-tavolozza/privacy.html">Tavolozza</a> · <a href="pwa-tombola/privacy.html">Tombola Amica</a> · <a href="pwa-tris/privacy.html">Tris Amico</a></div>
-      <div>I giochi non raccolgono dati. Questa pagina, solo se acconsenti, usa Google Analytics per contare le visite. <button type="button" id="consent-reopen">Cambia scelta</button></div>
     </footer>
-    <div class="consent" id="consent" role="dialog" aria-label="Statistiche delle visite" hidden>
-      <p>Posso contare le visite a questa pagina con Google Analytics? Usa cookie e invia dati anonimi a Google. I giochi non raccolgono dati in nessun caso.</p>
-      <div><button type="button" id="consent-no">Rifiuta</button><button type="button" id="consent-yes" class="yes">Accetta</button></div>
-    </div>
     <script>
 const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const android = /Android/.test(navigator.userAgent);
@@ -965,29 +960,6 @@ for (const box of document.querySelectorAll('.shots')) {
   addEventListener('resize', update);
   update();
 }
-
-const ID = "G-RZDPRS7F37";
-const KEY = 'vetrina.statistiche';
-const bar = document.getElementById('consent');
-const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-const write = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
-const load = () => {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', ID);
-  const s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
-  document.head.appendChild(s);
-};
-const choose = (v) => { write(v); bar.hidden = true; if (v === 'si') load(); };
-document.getElementById('consent-yes').addEventListener('click', () => choose('si'));
-document.getElementById('consent-no').addEventListener('click', () => choose('no'));
-document.getElementById('consent-reopen').addEventListener('click', () => { bar.hidden = false; });
-const saved = read();
-if (saved === 'si') load();
-else if (saved !== 'no') bar.hidden = false;
 </script>
   </body>
 </html>
