@@ -6,6 +6,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Giochi
 
+- [Cordolo GP](https://pocketbench.github.io/pwa-cordolo-gp/): Corse arcade di monoposto, a tempo o contro tre avversari. (Riflessi)
 - [Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/): Ricomponi case su più piani, ville e corti in tre città. (Rompicapo)
 - [Acquario Amico](https://pocketbench.github.io/pwa-acquario/): Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte. (Rompicapo)
 - [Artificiere Amico](https://pocketbench.github.io/pwa-artificiere/): Evita le mine: un compagno simpatico ti insegna a ragionare. (Rompicapo)
@@ -41,6 +42,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Raccolte e schede
 
+- [Cordolo GP: corse arcade a Valle Verde](https://pocketbench.github.io/giochi/cordolo-gp/): Guida una monoposto per tre giri sul circuito Valle Verde. Corri contro il cronometro o sfida tre avversari del computer. Scegli comandi touch o tastiera e prova tre visuali.
 - [Casa a Pezzi, puzzle di piantine](https://pocketbench.github.io/giochi/casa-a-pezzi/): Esplora tre città e ricomponi villette su più piani, ville e case a corte. Genera piantine senza fine, da 4 a 12 pezzi.
 - [Acquario Amico, un acquario virtuale illustrato](https://pocketbench.github.io/giochi/acquario-amico/): Allestisci un acquario virtuale nel browser. Dai da mangiare ai pesci, pulisci le alghe e aggiungi piante e arredi. Si gioca gratis e senza fretta.
 - [Acquario Realistico, un acquario virtuale con piante fotografiche](https://pocketbench.github.io/giochi/acquario-realistico/): Cura un acquario virtuale nel browser con piante ottenute da fotografie. Dai da mangiare ai pesci e osserva le piante muoversi nella corrente.
@@ -55,6 +57,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Optional
 
+- [Informativa sulla privacy di Cordolo GP](https://pocketbench.github.io/pwa-cordolo-gp/privacy.html)
 - [Informativa sulla privacy di Casa a Pezzi](https://pocketbench.github.io/pwa-piantine/privacy.html)
 - [Informativa sulla privacy di Acquario Amico](https://pocketbench.github.io/pwa-acquario/privacy.html)
 - [Informativa sulla privacy di Artificiere Amico](https://pocketbench.github.io/pwa-artificiere/privacy.html)

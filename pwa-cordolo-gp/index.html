@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it" data-version="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.">
+  <title>Cordolo GP · gioco gratis nel browser</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/main.css" />
+    <link rel="canonical" href="https://pocketbench.github.io/pwa-cordolo-gp/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketbench · Giochi" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="Cordolo GP · gioco gratis nel browser" />
+    <meta property="og:description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer." />
+    <meta property="og:url" content="https://pocketbench.github.io/pwa-cordolo-gp/" />
+    <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cordolo GP · gioco gratis nel browser" />
+    <meta name="twitter:description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer." />
+    <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Cordolo GP","description":"Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.","url":"https://pocketbench.github.io/pwa-cordolo-gp/","image":"https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+  </head>
+<body>
+  <main id="game" class="game game--full" aria-label="Cordolo GP">
+    <header class="topbar game__bar">
+      <div class="brand">CORDOLO<span>GP</span></div>
+      <div class="telemetry">
+        <div class="lap-hud" id="lap-hud"><span data-text="lap"></span><strong id="lap"></strong><span class="lap-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div id="position-box" hidden><span data-text="position"></span><strong id="position"></strong></div>
+        <div><span data-text="time"></span><strong id="clock"></strong></div>
+        <div class="record"><span data-text="record"></span><strong id="best"></strong></div>
+      </div>
+      <div id="game-tools" class="tools" hidden>
+        <button id="hintBtn" class="icon-button" type="button" data-label="hint"><span aria-hidden="true">?</span></button>
+        <button class="tour-open icon-button" data-tour-open type="button"></button>
+        <button class="manual-open icon-button" data-manual type="button"></button>
+        <button class="usab-open icon-button" data-usability data-label="usability" type="button">Aa</button>
+        <button id="pause" class="race-pause icon-button" type="button" data-label="pause" disabled><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </header>
+    <div class="game__main">
+      <div class="game__boardwrap"><canvas id="track" data-label="track"></canvas></div>
+      <aside class="map" data-label="map">
+        <canvas id="map" width="288" height="176" data-label="minimap"></canvas>
+        <span class="track-name">VALLE VERDE</span>
+        <button id="change-camera" class="camera-button" type="button" disabled></button>
+      </aside>
+      <div class="speed" data-label="speed">
+        <div><strong id="speed"></strong><span>KM/H</span></div>
+        <div class="speed-bar" aria-hidden="true"><i id="speed-fill"></i></div>
+      </div>
+      <div id="countdown" class="countdown" aria-hidden="true"></div>
+      <div id="notice" class="notice" role="status"></div>
+      <div id="controls" class="controls" data-mode="circle" data-label="controls" hidden>
+        <button id="circle" class="circle" type="button" data-label="circleLabel">
+          <span class="cross" aria-hidden="true"></span><span id="thumb" class="thumb"><span data-text="gas"></span><span class="drive-symbol" aria-hidden="true">↑</span></span>
+        </button>
+        <div class="arrows">
+          <button data-drive="left" type="button" data-label="left">◀</button>
+          <button data-drive="right" type="button" data-label="right">▶</button>
+        </div>
+        <div class="pedals">
+          <button data-drive="brake" class="brake" type="button" data-label="brake"><span data-text="brake"></span><span class="drive-symbol" aria-hidden="true">■</span></button>
+          <button data-drive="gas" class="gas" type="button" data-label="gas"><span data-text="gas"></span><span class="drive-symbol" aria-hidden="true">↑</span></button>
+        </div>
+        <button id="wheel" class="wheel" type="button" data-label="wheelLabel">
+          <span id="wheel-rim" class="wheel-rim"><span></span><i></i></span>
+        </button>
+      </div>
+    </div>
+    <section id="menu" class="screen menu"><article class="about"><h1>Cordolo GP</h1><p>Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.</p><p>Riflessi. Gratis, senza pubblicità e senza raccolta di dati; funziona anche senza connessione e si può installare su telefono e tablet. In italiano e inglese.</p><h2>Come si gioca</h2><p>Guida una monoposto sul circuito Valle Verde. Puoi provare a migliorare il tuo tempo o correre contro tre avversari del computer.</p><ul><li><strong>Tre giri</strong> Parti quando finisce il conto alla rovescia. Segui la pista e passa sul traguardo tre volte.</li><li><strong>Scegli come guidare</strong> Usa il cerchio a un dito, le frecce con gas automatico o il volante con gas e freno separati.</li><li><strong>Modi di gara</strong> Nella prova a tempo guidi da solo. Nella gara rapida affronti tre monoposto e puoi vedere la tua posizione.</li></ul><h2>Attenzione</h2><ul><li><strong>Prima di una curva</strong> Rallenta prima di sterzare. Riprendi ad accelerare quando l’auto è di nuovo dritta.</li><li><strong>Fuori pista</strong> Sull’erba perdi velocità. Se ti allontani troppo, la monoposto torna in pista.</li></ul><h2>Domande e risposte</h2><dl><dt>Come cambio visuale?</dt><dd>Tocca il pulsante sotto la minimappa o premi V. Puoi scegliere la visuale anche dalle impostazioni.</dd><dt>Posso giocare con la tastiera?</dt><dd>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</dd><dt>Dove resta il mio record?</dt><dd>Il miglior giro di ogni modo di gara viene salvato in questo browser.</dd><dt>Posso spostare il volante?</dt><dd>Sì, apri le impostazioni e seleziona «Specchia i comandi».</dd></dl><div lang="en"><h2>Cordolo GP: how to play</h2><p>Drive a single-seater around Valle Verde. Try to beat your best lap or race against three computer drivers.</p><ul><li><strong>Three laps</strong> Set off when the countdown ends. Follow the track and cross the finish line three times.</li><li><strong>Choose your controls</strong> Use the one-finger circle, the arrows with automatic throttle, or the wheel with separate pedals.</li><li><strong>Race modes</strong> In a time trial you drive alone. In a quick race you face three other cars and can see your position.</li></ul></div></article></section>
+    <section id="tour" hidden></section>
+  </main>
+  <dialog id="usab" class="usab"></dialog>
+  <dialog id="manual" class="manual"></dialog>
+  <dialog id="hint" class="settings-dialog" data-hint-panel aria-labelledby="hint-title">
+    <h2 id="hint-title" data-text="hint"></h2>
+    <div id="hint-picture"></div>
+    <p data-text="hintText"></p>
+    <form method="dialog"><button class="primary" data-close-hint data-text="close"></button></form>
+  </dialog>
+  <dialog id="settings" class="settings-dialog"></dialog>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

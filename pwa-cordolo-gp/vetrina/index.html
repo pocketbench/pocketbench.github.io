@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Scopri Cordolo GP, il gioco arcade di monoposto con tre visuali e comandi touch.">
+  <title>Cordolo GP — Vetrina</title>
+  <link rel="stylesheet" href="vetrina.css">
+  <script defer src="vetrina.js"></script>
+</head>
+<body>
+  <header class="bar shell">
+    <a class="mark" href="index.html" aria-label="Vetrina Cordolo GP">CORDOLO<span>GP</span></a>
+    <a class="link" href="../index.html">Apri il gioco</a>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div class="pitch">
+        <p class="eyebrow">CORSE ARCADE DI MONOPOSTO</p>
+        <h1 id="title">Cordolo <em>GP</em></h1>
+        <p class="lead">Tre giri a Valle Verde. Cerca il tuo giro più veloce o sfida tre rivali tra chicane e tornante.</p>
+        <a class="play" href="../index.html">Gioca a Cordolo GP</a>
+        <p class="availability">Smartphone, tablet e desktop · verticale e orizzontale</p>
+      </div>
+      <div class="preview">
+        <div class="preview-bar">
+          <h2>Cambia visuale</h2>
+          <div class="switch" role="group" aria-label="Visuale dell’anteprima">
+            <button type="button" data-view="fixed" aria-pressed="true">Dall’alto</button>
+            <button type="button" data-view="follow" aria-pressed="false">Inseguimento</button>
+            <button type="button" data-view="oblique" aria-pressed="false">Inclinata</button>
+          </div>
+        </div>
+        <figure>
+          <img id="preview" src="dall-alto.jpg" alt="Quattro monoposto affrontano una curva di Valle Verde, viste dall’alto." width="1200" height="720" fetchpriority="high">
+          <figcaption id="caption">La mappa mantiene lo stesso orientamento, anche quando cambi direzione.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="drive" aria-labelledby="drive-title">
+      <h2 id="drive-title">Scegli come guidare</h2>
+      <dl>
+        <div><dt>Cerchio a un dito</dt><dd>Premi per accelerare, trascina per sterzare e rilascia per frenare.</dd></div>
+        <div><dt>Frecce</dt><dd>Sterza con due pulsanti e frena in curva. Il gas è automatico.</dd></div>
+        <div><dt>Volante e pedali</dt><dd>Ruota il volante con un pollice e dosa gas e freno con l’altro.</dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
