@@ -1,6 +1,6 @@
 {
-  "name": "Ordine in Cucina",
-  "short_name": "Ordine in Cucina",
+  "name": "PB Kitchen Orders",
+  "short_name": "PB Kitchen",
   "description": "Un gioco di squadra: chi legge la comanda la descrive a voce, chi cucina prepara gli ingredienti nell'ordine giusto. In due sullo stesso schermo o con il computer.",
   "lang": "it",
   "id": "./",

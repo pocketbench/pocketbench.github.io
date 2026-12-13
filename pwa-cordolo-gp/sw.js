@@ -2,7 +2,7 @@
 // sostituendo prefisso, versione ed elenco dei file da tenere in cache.
 // Il dominio è condiviso con gli altri giochi: si cancellano solo le cache di questo gioco (prefisso).
 const PREFIX = 'cordolo-gp-';
-const CACHE = `${PREFIX}783e672a77`;
+const CACHE = `${PREFIX}adaa33f327`;
 const ASSETS = ["./","./css/main.css","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./js/main.js","./manifest.webmanifest","./vetrina/dall-alto.jpg","./vetrina/inclinata.jpg","./vetrina/index.html","./vetrina/inseguimento.jpg","./vetrina/vetrina.css","./vetrina/vetrina.js"];
 
 self.addEventListener('install', (event) => {

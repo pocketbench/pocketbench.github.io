@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it" data-version="1.0.1">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#163a48" />
+  <title>PB Warehouse Conveyor · gioco gratis nel browser</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/main.css" />
+    <link rel="canonical" href="https://pocketbench.github.io/pwa-nastri/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketbench · Giochi" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="PB Warehouse Conveyor · gioco gratis nel browser" />
+    <meta property="og:description" content="Monta pulegge e cinghie e consegna i pacchi nella zona di carico." />
+    <meta property="og:url" content="https://pocketbench.github.io/pwa-nastri/" />
+    <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-nastri-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PB Warehouse Conveyor · gioco gratis nel browser" />
+    <meta name="twitter:description" content="Monta pulegge e cinghie e consegna i pacchi nella zona di carico." />
+    <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-nastri-1.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"PB Warehouse Conveyor","description":"Monta pulegge e cinghie e consegna i pacchi nella zona di carico.","url":"https://pocketbench.github.io/pwa-nastri/","image":"https://pocketbench.github.io/vetrina/pwa-nastri-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Rompicapo","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.0.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+  </head>
+<body>
+  <main id="app">
+    <header class="toolbar">
+      <button id="exit" type="button" hidden>←</button>
+      <strong id="heading"></strong>
+      <div class="tools">
+        <button id="hintBtn" type="button" hidden>◇</button>
+        <span id="game-guide" hidden><button class="tour-open" data-tour-open type="button"></button></span>
+        <button class="manual-open" data-manual type="button"></button>
+        <button class="usab-open" data-usability type="button">Aa</button>
+      </div>
+    </header>
+    <section id="menu" class="screen menu"><h1>PB Warehouse Conveyor</h1><p>Monta pulegge e cinghie e consegna i pacchi nella zona di carico.</p></section>
+    <section id="game" class="game game--full" hidden>
+      <div id="game-area" class="game__main workspace">
+        <div id="machine"></div>
+        <div class="console">
+          <div id="controls"></div>
+          <div class="dispatch">
+            <output id="feedback" aria-live="polite"></output>
+            <button id="run" type="button"></button>
+            <button id="next" type="button" hidden></button>
+          </div>
+        </div>
+      </div>
+      <section id="tour" class="guide tour" hidden aria-live="polite"></section>
+    </section>
+  </main>
+  <dialog id="usab" class="usab"></dialog>
+  <dialog id="manual" class="manual">
+    <h2>Manuale</h2>
+    <p class="manual__intro">Ferma il pacco nella zona tratteggiata del nastro.</p>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Monta</strong> Tocca una puleggia. Se puoi cambiare cinghia, scegli fra dritta e incrociata.</li><li><strong>Prova</strong> Premi il triangolo. Il motore fa i giri indicati dai pallini. Il centro del pacco deve fermarsi sulla tacca scura.</li><li><strong>Continua</strong> La spunta conferma la consegna. Tocca la freccia per giocare ancora.</li></ol></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Il verso</strong> Una cinghia incrociata inverte il movimento. Guarda anche la freccia del motore.</li><li><strong>La distanza</strong> Una puleggia condotta più grande fa percorrere meno strada. Una puleggia motrice più grande fa percorrere più strada.</li></ul></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come ottengo un consiglio?</summary><p>Tocca il rombo per vedere un montaggio che funziona.</p></details><details class="manual__qa"><summary>Posso riprovare?</summary><p>Sì, cambia un pezzo e avvia ancora. Il punto in cui si ferma il pacco ti aiuta a scegliere.</p></details><details class="manual__qa"><summary>A cosa servono i pallini?</summary><p>Mostrano quanti giri farà il motore prima di spegnersi.</p></details><details class="manual__qa"><summary>Come scelgo la difficoltà?</summary><p>Scegli una delle cinque famiglie dal menu per fare pratica, oppure Adattiva per seguire la progressione. In Adattiva, guida e consigli escludono la consegna dalla valutazione.</p></details></section>
+    <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
+  <dialog id="hint" data-hint-panel></dialog>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
