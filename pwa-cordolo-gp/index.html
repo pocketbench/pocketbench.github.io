@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-version="1.1.0">
+<html lang="it" data-version="1.2.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="Cordolo GP · gioco gratis nel browser" />
     <meta name="twitter:description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer." />
     <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Cordolo GP","description":"Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.","url":"https://pocketbench.github.io/pwa-cordolo-gp/","image":"https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Cordolo GP","description":"Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.","url":"https://pocketbench.github.io/pwa-cordolo-gp/","image":"https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
   </head>
 <body>
   <main id="game" class="game game--full" aria-label="Cordolo GP">
@@ -35,10 +35,6 @@
         <div class="record"><span data-text="record"></span><strong id="best"></strong></div>
       </div>
       <div id="game-tools" class="tools" hidden>
-        <button id="hintBtn" class="icon-button" type="button" data-label="hint"><span aria-hidden="true">?</span></button>
-        <button class="tour-open icon-button" data-tour-open type="button"></button>
-        <button class="manual-open icon-button" data-manual type="button"></button>
-        <button class="usab-open icon-button" data-usability data-label="usability" type="button">Aa</button>
         <button id="pause" class="race-pause icon-button" type="button" data-label="pause" disabled><span aria-hidden="true">Ⅱ</span></button>
       </div>
     </header>
@@ -47,7 +43,6 @@
       <aside class="map" data-label="map">
         <canvas id="map" width="288" height="176" data-label="minimap"></canvas>
         <span class="track-name">VALLE VERDE</span>
-        <button id="change-camera" class="camera-button" type="button" disabled></button>
       </aside>
       <div class="speed" data-label="speed">
         <div><strong id="speed"></strong><span>KM/H</span></div>
@@ -79,9 +74,9 @@
   <dialog id="manual" class="manual">
     <h2>Manuale</h2>
     <p class="manual__intro">Guida una monoposto sul circuito Valle Verde. Puoi provare a migliorare il tuo tempo o correre contro tre avversari del computer.</p>
-    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Tre giri</strong> Parti quando finisce il conto alla rovescia. Segui la pista e passa sul traguardo tre volte.</li><li><strong>Guida con i pollici</strong> Tieni il gas o il freno con il pollice sinistro. Sterza con le frecce o il volante usando il destro. Puoi anche scegliere il cerchio per guidare con un dito.</li><li><strong>Prendi confidenza</strong> All’inizio la monoposto è più lenta, ha più aderenza e risponde più dolcemente. Con gare pulite e scorrevoli il livello sale e i comandi diventano più reattivi.</li><li><strong>Modi di gara</strong> Nella prova a tempo guidi da solo. Nella gara rapida affronti tre monoposto e puoi vedere la tua posizione.</li></ol></section>
-    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Prima di una curva</strong> Rallenta prima di sterzare. Riprendi ad accelerare quando l’auto è di nuovo dritta.</li><li><strong>Fuori pista</strong> Sull’erba perdi velocità. Se ti allontani troppo, la monoposto torna in pista.</li></ul></section>
-    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Tocca il pulsante sotto la minimappa o premi V. Puoi scegliere la visuale anche dalle impostazioni.</p></details><details class="manual__qa"><summary>Posso giocare con la tastiera?</summary><p>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</p></details><details class="manual__qa"><summary>Dove resta il mio record?</summary><p>Il miglior giro di ogni modo di gara viene salvato in questo browser.</p></details><details class="manual__qa"><summary>Posso spostare il volante?</summary><p>Sì, apri le impostazioni e seleziona «Specchia i comandi».</p></details></section>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Tre giri</strong> Parti quando finisce il conto alla rovescia. Segui la pista e passa sul traguardo tre volte.</li><li><strong>Guida con i pollici</strong> Tieni il gas o il freno con il pollice sinistro. Sterza con le frecce o il volante usando il destro. Puoi anche scegliere il cerchio per guidare con un dito.</li><li><strong>Prendi confidenza</strong> All’inizio basta tenere premuto il gas per seguire la pista. Sterza per spostarti di lato. Quando rilasci lo sterzo, l’auto torna dolcemente verso il centro. L’assistenza cala man mano che sali di livello.</li><li><strong>Modi di gara</strong> Nella prova a tempo guidi da solo. Nella gara rapida affronti tre monoposto e puoi vedere la tua posizione.</li></ol></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Prima di una curva</strong> Rallenta prima di sterzare. Riprendi ad accelerare quando l’auto è di nuovo dritta.</li><li><strong>Fuori pista</strong> Sull’erba perdi velocità. Se ti allontani troppo, la monoposto torna in pista.</li><li><strong>Contatti</strong> Urti contro auto, cordoli e alberi fanno perdere velocità. Tieni spazio per passare.</li></ul></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Apri le impostazioni dal menu. Se sei già in pista, premi Pausa per tornare al menu.</p></details><details class="manual__qa"><summary>Posso giocare con la tastiera?</summary><p>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</p></details><details class="manual__qa"><summary>Dove resta il mio record?</summary><p>Il miglior giro di ogni modo di gara viene salvato in questo browser.</p></details><details class="manual__qa"><summary>Posso spostare il volante?</summary><p>Sì, apri le impostazioni e seleziona «Specchia i comandi».</p></details></section>
     <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
   <dialog id="hint" class="settings-dialog" data-hint-panel aria-labelledby="hint-title">
     <h2 id="hint-title" data-text="hint"></h2>
