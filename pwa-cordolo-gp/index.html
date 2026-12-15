@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="it" data-version="1.2.1">
+<html lang="it" data-version="1.6.0">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101611">
-  <meta name="description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.">
+  <meta name="description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.">
   <title>PB Valle Verde GP · gioco gratis nel browser</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
@@ -15,14 +15,14 @@
     <meta property="og:site_name" content="Pocketbench · Giochi" />
     <meta property="og:locale" content="it_IT" />
     <meta property="og:title" content="PB Valle Verde GP · gioco gratis nel browser" />
-    <meta property="og:description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer." />
+    <meta property="og:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
     <meta property="og:url" content="https://pocketbench.github.io/pwa-cordolo-gp/" />
     <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="PB Valle Verde GP · gioco gratis nel browser" />
-    <meta name="twitter:description" content="Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer." />
+    <meta name="twitter:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
     <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"PB Valle Verde GP","description":"Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.","url":"https://pocketbench.github.io/pwa-cordolo-gp/","image":"https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.2.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"PB Valle Verde GP","description":"Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.","url":"https://pocketbench.github.io/pwa-cordolo-gp/","image":"https://pocketbench.github.io/vetrina/pwa-cordolo-gp-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.6.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
   </head>
 <body>
   <main id="game" class="game game--full" aria-label="PB Valle Verde GP">
@@ -42,7 +42,7 @@
       <div class="game__boardwrap"><canvas id="track" data-label="track"></canvas></div>
       <aside class="map" data-label="map">
         <canvas id="map" width="288" height="176" data-label="minimap"></canvas>
-        <span class="track-name">VALLE VERDE</span>
+        <span id="track-name" class="track-name"></span>
       </aside>
       <div class="speed" data-label="speed">
         <div><strong id="speed"></strong><span>KM/H</span></div>
@@ -67,16 +67,16 @@
         </button>
       </div>
     </div>
-    <section id="menu" class="screen menu"><h1>PB Valle Verde GP</h1><p>Corri a Valle Verde: tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale su telefono, tablet o computer.</p></section>
+    <section id="menu" class="screen menu"><h1>PB Valle Verde GP</h1><p>Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.</p></section>
     <section id="tour" hidden></section>
   </main>
   <dialog id="usab" class="usab"></dialog>
   <dialog id="manual" class="manual">
     <h2>Manuale</h2>
-    <p class="manual__intro">Guida una monoposto sul circuito Valle Verde. Puoi provare a migliorare il tuo tempo o correre contro tre avversari del computer.</p>
+    <p class="manual__intro">Scegli uno degli undici circuiti e guida una monoposto. Puoi provare a migliorare il tuo tempo o correre contro tre avversari del computer.</p>
     <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Tre giri</strong> Parti quando finisce il conto alla rovescia. Segui la pista e passa sul traguardo tre volte.</li><li><strong>Guida con i pollici</strong> Tieni il gas o il freno con il pollice sinistro. Sterza con le frecce o il volante usando il destro. Puoi anche scegliere il cerchio per guidare con un dito.</li><li><strong>Prendi confidenza</strong> All’inizio basta tenere premuto il gas per seguire la pista. Sterza per spostarti di lato. Quando rilasci lo sterzo, l’auto torna dolcemente verso il centro. L’assistenza cala man mano che sali di livello.</li><li><strong>Modi di gara</strong> Nella prova a tempo guidi da solo. Nella gara rapida affronti tre monoposto e puoi vedere la tua posizione.</li></ol></section>
     <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Prima di una curva</strong> Rallenta prima di sterzare. Riprendi ad accelerare quando l’auto è di nuovo dritta.</li><li><strong>Fuori pista</strong> Sull’erba perdi velocità. Se ti allontani troppo, la monoposto torna in pista.</li><li><strong>Contatti</strong> Urti contro auto, cordoli e alberi fanno perdere velocità. Tieni spazio per passare.</li></ul></section>
-    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Apri le impostazioni dal menu. Se sei già in pista, premi Pausa per tornare al menu.</p></details><details class="manual__qa"><summary>Posso giocare con la tastiera?</summary><p>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</p></details><details class="manual__qa"><summary>Dove resta il mio record?</summary><p>Il miglior giro di ogni modo di gara viene salvato in questo browser.</p></details><details class="manual__qa"><summary>Posso spostare il volante?</summary><p>Sì, apri le impostazioni e seleziona «Specchia i comandi».</p></details></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Apri Impostazioni e scegli Vista. Se sei in pista, premi prima Pausa. Dall’alto inquadra la pista in verticale. Inclinata e Inseguimento arretrano di poco la camera. Inseguimento alto mostra più pista verso la prossima curva.</p></details><details class="manual__qa"><summary>Cosa vedo in Inseguimento basso?</summary><p>La camera segue la monoposto da dietro l’alettone e mostra l’orizzonte. Se il 3D è indisponibile, il gioco usa la vista in inseguimento 2D.</p></details><details class="manual__qa"><summary>Cosa vedo dall’abitacolo?</summary><p>La strada dalla posizione del pilota, con il muso e l’halo della monoposto. Senza 3D si usa l’inseguimento basso in 2D.</p></details><details class="manual__qa"><summary>Posso giocare con la tastiera?</summary><p>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</p></details><details class="manual__qa"><summary>Dove resta il mio record?</summary><p>Il miglior giro viene salvato in questo browser per ogni circuito e modo di gara.</p></details><details class="manual__qa"><summary>Posso spostare il volante?</summary><p>Sì, apri le impostazioni e seleziona «Specchia i comandi».</p></details></section>
     <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
   <dialog id="hint" class="settings-dialog" data-hint-panel aria-labelledby="hint-title">
     <h2 id="hint-title" data-text="hint"></h2>

@@ -11,7 +11,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [PB Briscola](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
 - [PB Hold the Load](https://pocketbench.github.io/pwa-capomastro/): Progetta travi in legno e prova il carico: il calcolo vero, livelli infiniti. (Rompicapo)
 - [PB Who Could It Be?](https://pocketbench.github.io/pwa-chi-sara/): Scopri chi è con domande sì/no e impara a ragionare con le probabilità. (Deduzione, anche in due)
-- [PB Valle Verde GP](https://pocketbench.github.io/pwa-cordolo-gp/): Corse arcade di monoposto, a tempo o contro tre avversari. (Riflessi)
+- [PB Valle Verde GP](https://pocketbench.github.io/pwa-cordolo-gp/): Corse di monoposto su 11 circuiti, contro il tempo o tre avversari. (Riflessi)
 - [PB Race Home](https://pocketbench.github.io/pwa-corsa-a-casa/): Dado e pedine: porta le tue quattro pedine a casa, con un compagno simpatico. (Da tavolo, anche in due)
 - [PB Friendly Pet](https://pocketbench.github.io/pwa-cuccioli/): Un cucciolo di cane o di gatto da curare con calma. Niente sconfitte. (Rompicapo)
 - [PB Checkers](https://pocketbench.github.io/pwa-dama/): Dama italiana e inglese con un compagno simpatico che ti insegna a giocare. (Da tavolo, anche in due)
@@ -47,7 +47,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Giochi educativi online](https://pocketbench.github.io/raccolte/giochi-educativi/): Giochi gratuiti nel browser per montare ingranaggi, completare sequenze e disegnare figure allo specchio.
 - [PB Aquarium, un acquario virtuale illustrato](https://pocketbench.github.io/giochi/acquario-amico/): Allestisci un acquario virtuale nel browser. Dai da mangiare ai pesci, pulisci le alghe e aggiungi piante e arredi. Si gioca gratis e senza fretta.
 - [PB Realistic Aquarium, un acquario virtuale con piante fotografiche](https://pocketbench.github.io/giochi/acquario-realistico/): Cura un acquario virtuale nel browser con piante ottenute da fotografie. Dai da mangiare ai pesci e osserva le piante muoversi nella corrente.
-- [PB Valle Verde GP: corse arcade a Valle Verde](https://pocketbench.github.io/giochi/cordolo-gp/): Guida una monoposto per tre giri sul circuito Valle Verde. Corri contro il cronometro o sfida tre avversari del computer. Scegli comandi touch o tastiera e prova tre visuali.
+- [PB Valle Verde GP: corse arcade a Valle Verde](https://pocketbench.github.io/giochi/cordolo-gp/): Guida una monoposto per tre giri su undici circuiti originali. Corri contro il cronometro o sfida tre avversari del computer. Prova la visuale dall’abitacolo.
 - [Gioco degli ingranaggi online](https://pocketbench.github.io/giochi/gioco-ingranaggi/): Collega ruote dentate per far girare una macchina o sollevare un peso. Un gioco gratuito nel browser dai 5 anni, con sfide di meccanica.
 - [PB House in Pieces, puzzle di piantine](https://pocketbench.github.io/giochi/casa-a-pezzi/): Esplora tre città e ricomponi villette su più piani, ville e case a corte. Genera piantine senza fine, da 4 a 12 pezzi.
 - [Scopa online contro il computer](https://pocketbench.github.io/giochi/scopa-online/): Gioca gratis a Scopa nel browser, contro il computer o in due sullo stesso dispositivo. Impara le prese con una partita guidata.
