@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Officina GT, corse arcade su quattro circuiti originali con meteo stagionale.">
+  <title>Officina GT · Pocketbench</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#19191c;color:#f8f3ed}
+    body{margin:0}
+    header,main,footer{max-width:70rem;margin:auto;padding:1.2rem clamp(1.25rem,5vw,4rem)}
+    header a,footer a{color:#f6c6b8;text-underline-offset:.25em}
+    .hero{display:grid;grid-template-columns:1fr 1.65fr;align-items:center;gap:clamp(1.5rem,5vw,4rem)}
+    h1{font-size:clamp(3rem,7vw,6rem);line-height:.95;letter-spacing:-.06em;margin:0}
+    h2{font-size:1.65rem;letter-spacing:-.02em}
+    p{line-height:1.6;color:#e3d6ca}
+    .play{display:inline-block;margin-top:.6rem;padding:.8rem 1.25rem;border-radius:.45rem;background:#efb39e;color:#261613;text-decoration:none;font-weight:750}
+    figure{margin:0}
+    img{display:block;width:100%;height:auto;border-radius:.65rem}
+    figcaption{margin-top:.65rem;color:#cbbeb5}
+    .details{margin-top:2rem;padding-top:1rem;border-top:1px solid #5b4844;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    @media(max-width:680px){.hero,.details{grid-template-columns:1fr}.details{gap:.5rem}}
+  </style>
+</head>
+<body>
+  <header><a href="/">Pocketbench</a></header>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Officina GT</h1>
+        <p>Un giro contro tre rivali al volante della Delta. Scegli il circuito, cambia stagione e scendi in pista.</p>
+        <a class="play" href="./gioca.html">Gioca a Officina GT</a>
+      </div>
+      <figure>
+        <img src="borgo-del-passo.png" width="1280" height="780" alt="La Delta rossa corre tra le case e il campanile di Borgo del Passo">
+        <figcaption>Borgo del Passo</figcaption>
+      </figure>
+    </div>
+    <div class="details">
+      <section>
+        <h2>Quattro circuiti</h2>
+        <p>Attraversa Borgo del Passo tra case, boschi e montagne. Prova anche i tornanti di Sella Rossa, la costa di Baia di Levante e l’autodromo di Piana d’Argento.</p>
+      </section>
+      <section>
+        <h2>Guida come preferisci</h2>
+        <p>Usa la tastiera oppure i comandi su schermo. In pausa puoi scegliere fra frecce, pad e volante, e regolare la sterzata assistita.</p>
+      </section>
+    </div>
+  </main>
+  <footer><a href="/pwa-cordolo-gp/">Corri anche in PB Valle Verde GP</a></footer>
+</body>
+</html>
