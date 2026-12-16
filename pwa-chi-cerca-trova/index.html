@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it" data-version="1.0.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro.">
+<meta name="theme-color" content="#32573e">
+<title>Chi cerca trova · gioco gratis nel browser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/main.css" />
+    <link rel="canonical" href="https://pocketbench.github.io/pwa-chi-cerca-trova/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketbench · Giochi" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="Chi cerca trova · gioco gratis nel browser" />
+    <meta property="og:description" content="Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro." />
+    <meta property="og:url" content="https://pocketbench.github.io/pwa-chi-cerca-trova/" />
+    <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-chi-cerca-trova-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Chi cerca trova · gioco gratis nel browser" />
+    <meta name="twitter:description" content="Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro." />
+    <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-chi-cerca-trova-1.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Chi cerca trova","description":"Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro.","url":"https://pocketbench.github.io/pwa-chi-cerca-trova/","image":"https://pocketbench.github.io/vetrina/pwa-chi-cerca-trova-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Rompicapo","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+  </head>
+<body>
+<section id="menu" class="screen menu"><h1>Chi cerca trova</h1><p>Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro.</p></section>
+<section id="game" class="game game--full" hidden>
+  <header class="game__bar">
+    <button id="exit" data-label="menu">☰</button>
+    <div class="titolo"><span id="luogo"></span></div>
+    <div class="obiettivo">
+      <img id="esempio" alt="">
+      <div><strong id="cerca"></strong><p id="progresso" aria-live="polite"></p><div id="segni" aria-hidden="true"></div></div>
+    </div>
+    <button data-tour-open>◉</button>
+    <button data-usability data-label="usability">Aa</button>
+    <button data-manual>📖</button>
+  </header>
+  <div class="game__main">
+    <main id="vista" class="game__boardwrap" tabindex="0" data-label="board">
+      <div class="scena">
+        <div id="tavola">
+          <img id="fondale" alt="" draggable="false">
+          <div id="bersagli"></div>
+          <div id="zona" hidden aria-hidden="true"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer>
+    <div class="gruppo" role="group" data-label="camera">
+      <button id="meno" data-label="out">−</button>
+      <button id="tutto" data-label="overview">▣</button>
+      <button id="piu" data-label="in">+</button>
+    </div>
+    <button id="hintBtn" data-label="hint"><span aria-hidden="true">⌖</span><span class="didascalia" data-t="hint"></span></button>
+    <button id="avanti"><span aria-hidden="true">→</span><span class="didascalia"></span></button>
+  </footer>
+  <aside id="tour" class="tour" hidden></aside>
+</section>
+<dialog id="indizio" data-hint-panel data-label="hint">
+  <span aria-hidden="true">⌖</span><span class="didascalia" data-t="hintArea"></span>
+  <form method="dialog"><button data-close-hint data-label="close">×</button></form>
+</dialog>
+<dialog id="usab" class="usab"></dialog>
+<dialog id="manual" class="manual">
+    <h2>Manuale</h2>
+    <p class="manual__intro">Esplora grandi illustrazioni e tocca gli animali che trovi, con tutto il tempo che vuoi.</p>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Esplora</strong> Trascina la tavola. Usa i tasti + e −, la rotellina o due dita per cambiare ingrandimento.</li><li><strong>Cerca</strong> La figura in alto mostra l’animale da cercare. Ogni ritrovamento lascia una spunta.</li><li><strong>Cambia scena</strong> Terminata la ricerca, scegli quando passare alla prossima tavola.</li></ol></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Tocchi e trascinamento</strong> Per segnare un animale basta un tocco breve. Se trascini, sposti solo la tavola.</li><li><strong>Indizio</strong> Il cerchio indica una zona in cui cercare.</li></ul></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Ho toccato per sbaglio. Che succede?</summary><p>Puoi continuare a cercare con calma, senza penalità.</p></details><details class="manual__qa"><summary>Le scene finiscono?</summary><p>Le due ambientazioni tornano con animali in posizioni diverse. Se completi due scene senza aiuti, in quella successiva potresti trovarne di più o vederli un po’ più piccoli.</p></details><details class="manual__qa"><summary>Posso chiedere aiuto?</summary><p>L’indizio inquadra una zona e la circonda con un cerchio tratteggiato. Cerca nei dintorni del cerchio. Puoi chiederlo tutte le volte che vuoi e riprendere ad esplorare da lì.</p></details><details class="manual__qa"><summary>Posso riprendere più tardi?</summary><p>Sì, i ritrovamenti si salvano su questo dispositivo. Per riprendere apri il gioco e tocca Gioca. Puoi anche saltare una scena e continuare.</p></details></section>
+    <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
+<script defer src="js/main.js"></script>
+</body>
+</html>

@@ -6,6 +6,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Giochi
 
+- [Chi cerca trova](https://pocketbench.github.io/pwa-chi-cerca-trova/): Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro. (Rompicapo)
 - [PB Aquarium](https://pocketbench.github.io/pwa-acquario/): Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte. (Rompicapo)
 - [PB Deminer](https://pocketbench.github.io/pwa-artificiere/): Evita le mine: un compagno simpatico ti insegna a ragionare. (Rompicapo)
 - [PB Briscola](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
