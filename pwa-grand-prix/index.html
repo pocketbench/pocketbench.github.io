@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it" data-version="1.8.3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.">
+  <title>Grand Prix · gioco gratis nel browser</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/main.css" />
+    <link rel="canonical" href="https://pocketbench.github.io/pwa-grand-prix/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketbench · Giochi" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="Grand Prix · gioco gratis nel browser" />
+    <meta property="og:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
+    <meta property="og:url" content="https://pocketbench.github.io/pwa-grand-prix/" />
+    <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Grand Prix · gioco gratis nel browser" />
+    <meta name="twitter:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
+    <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Grand Prix","description":"Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.","url":"https://pocketbench.github.io/pwa-grand-prix/","image":"https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.8.3","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+  </head>
+<body>
+  <main id="game" class="game game--full" aria-label="Grand Prix">
+    <header class="topbar game__bar">
+      <div class="brand">GRAND <span>PRIX</span></div>
+      <div class="telemetry">
+        <div class="lap-hud" id="lap-hud"><span data-text="lap"></span><strong id="lap"></strong><span class="lap-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div id="position-box" hidden><span data-text="position"></span><strong id="position"></strong></div>
+        <div><span data-text="time"></span><strong id="clock"></strong></div>
+        <div class="record"><span data-text="record"></span><strong id="best"></strong></div>
+      </div>
+      <div id="game-tools" class="tools" hidden>
+        <button id="pause" class="race-pause icon-button" type="button" data-label="pause" disabled><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+    </header>
+    <div class="game__main">
+      <div class="game__boardwrap"><canvas id="track" data-label="track"></canvas></div>
+      <aside class="map" data-label="map">
+        <canvas id="map" width="288" height="176" data-label="minimap"></canvas>
+        <span id="track-name" class="track-name"></span>
+      </aside>
+      <div class="speed" data-label="speed">
+        <div><strong id="speed"></strong><span>KM/H</span></div>
+        <div class="speed-bar" aria-hidden="true"><i id="speed-fill"></i></div>
+      </div>
+      <div id="countdown" class="countdown" aria-hidden="true"></div>
+      <div id="notice" class="notice" role="status"></div>
+      <div id="controls" class="controls" data-mode="arrows" data-label="controls" hidden>
+        <div class="pedals">
+          <button data-drive="brake" class="brake" type="button" data-label="brake"><span data-text="brake"></span><span class="drive-symbol" aria-hidden="true">■</span></button>
+          <button data-drive="gas" class="gas" type="button" data-label="gas"><span data-text="gas"></span><span class="drive-symbol" aria-hidden="true">↑</span></button>
+        </div>
+        <button id="circle" class="circle" type="button" data-label="circleLabel">
+          <span class="cross" aria-hidden="true"></span><span id="thumb" class="thumb" aria-hidden="true">✥</span>
+        </button>
+        <div class="arrows">
+          <button data-drive="left" type="button" data-label="left">◀</button>
+          <button data-drive="right" type="button" data-label="right">▶</button>
+        </div>
+        <button id="wheel" class="wheel" type="button" data-label="wheelLabel">
+          <span id="wheel-rim" class="wheel-rim"><span></span><i></i></span>
+        </button>
+      </div>
+    </div>
+    <section id="menu" class="screen menu"><h1>Grand Prix</h1><p>Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.</p></section>
+    <section id="tour" hidden></section>
+  </main>
+  <dialog id="usab" class="usab"></dialog>
+  <dialog id="manual" class="manual">
+    <h2>Manuale</h2>
+    <p class="manual__intro">Scegli uno degli undici circuiti e guida una monoposto. Puoi provare a migliorare il tuo tempo o correre contro tre avversari del computer.</p>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Tre giri</strong> Parti quando finisce il conto alla rovescia. Segui la pista e passa sul traguardo tre volte.</li><li><strong>Guida con i pollici</strong> Tieni il gas o il freno con il pollice sinistro. Sterza con le frecce o il volante usando il destro. Con il pad a un dito, trascina verso di te per dare gas, in avanti per frenare e di lato per sterzare. Al centro e al rilascio il pad è neutro.</li><li><strong>Prendi confidenza</strong> All’inizio basta tenere premuto il gas per seguire la pista. Sterza per spostarti di lato. Quando rilasci lo sterzo, l’auto torna dolcemente verso il centro. L’assistenza cala man mano che sali di livello.</li><li><strong>Modi di gara</strong> Nella prova a tempo guidi da solo. Nella gara rapida affronti tre monoposto che adattano il ritmo alle tue gare concluse. Dopo due sconfitte di fila, la gara successiva ha avversari più lenti.</li></ol></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Prima di una curva</strong> Rallenta prima di sterzare. Riprendi ad accelerare quando l’auto è di nuovo dritta.</li><li><strong>Fuori pista</strong> Sull’erba perdi velocità. Se ti allontani troppo, la monoposto torna in pista.</li><li><strong>Contatti</strong> Urti contro auto, cordoli e alberi fanno perdere velocità. Tieni spazio per passare.</li></ul></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come regolo la difficoltà?</summary><p>Apri Difficoltà prima della partenza o dalla pausa. Scegli un preset, modifica il limite in km/h e apri Regolazioni avanzate per personalizzare la guida. Attuale ripristina la difficoltà adattiva.</p></details><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Apri Impostazioni e scegli Vista. Se sei in pista, premi prima Pausa. Dall’alto inquadra la pista in verticale. Inclinata e Inseguimento arretrano di poco la camera. Inseguimento alto mostra più pista verso la prossima curva.</p></details><details class="manual__qa"><summary>Cosa vedo in Inseguimento basso?</summary><p>La camera segue la monoposto da dietro l’alettone e mostra l’orizzonte. Se il 3D è indisponibile, il gioco usa la vista in inseguimento 2D.</p></details><details class="manual__qa"><summary>Cosa vedo dall’abitacolo?</summary><p>La strada dalla posizione del pilota, con il muso e l’halo della monoposto. Senza 3D si usa l’inseguimento basso in 2D.</p></details><details class="manual__qa"><summary>Posso giocare con la tastiera?</summary><p>Sì, usa WASD o i tasti freccia. Esc mette in pausa o riprende la gara.</p></details><details class="manual__qa"><summary>Dove resta il mio record?</summary><p>Il miglior giro viene salvato in questo browser per ogni circuito e modo di gara.</p></details><details class="manual__qa"><summary>Posso spostare il volante?</summary><p>Sì, apri le impostazioni e seleziona «Specchia i comandi».</p></details></section>
+    <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
+  <dialog id="hint" class="settings-dialog" data-hint-panel aria-labelledby="hint-title">
+    <h2 id="hint-title" data-text="hint"></h2>
+    <div id="hint-picture"></div>
+    <p data-text="hintText"></p>
+    <form method="dialog"><button class="primary" data-close-hint data-text="close"></button></form>
+  </dialog>
+  <dialog id="difficulty" class="settings-dialog" aria-labelledby="difficulty-title"></dialog>
+  <dialog id="settings" class="settings-dialog"></dialog>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

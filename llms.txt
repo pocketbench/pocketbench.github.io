@@ -11,12 +11,13 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [PB Briscola](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
 - [PB Hold the Load](https://pocketbench.github.io/pwa-capomastro/): Progetta travi in legno e prova il carico: il calcolo vero, livelli infiniti. (Rompicapo)
 - [PB Who Could It Be?](https://pocketbench.github.io/pwa-chi-sara/): Scopri chi è con domande sì/no e impara a ragionare con le probabilità. (Deduzione, anche in due)
-- [PB Valle Verde GP](https://pocketbench.github.io/pwa-cordolo-gp/): Corse di monoposto su 11 circuiti, contro il tempo o tre avversari. (Riflessi)
 - [PB Race Home](https://pocketbench.github.io/pwa-corsa-a-casa/): Dado e pedine: porta le tue quattro pedine a casa, con un compagno simpatico. (Da tavolo, anche in due)
 - [PB Friendly Pet](https://pocketbench.github.io/pwa-cuccioli/): Un cucciolo di cane o di gatto da curare con calma. Niente sconfitte. (Rompicapo)
 - [PB Checkers](https://pocketbench.github.io/pwa-dama/): Dama italiana e inglese con un compagno simpatico che ti insegna a giocare. (Da tavolo, anche in due)
 - [PB Tell Me, Tell You](https://pocketbench.github.io/pwa-domande-da-raccontare/): Carte-domanda per chiacchierare insieme, grandi e piccoli, senza punteggio. (Ricordi, anche in due)
 - [PB Friendly Fleet](https://pocketbench.github.io/pwa-flotta/): Affonda la flotta nemica: un compagno simpatico ti insegna a ragionare. (Deduzione, anche in due)
+- [Gran Turismo](https://pocketbench.github.io/pwa-gran-turismo/): Gare arcade su quattro circuiti, con meteo e tre rivali. (Riflessi)
+- [Grand Prix](https://pocketbench.github.io/pwa-grand-prix/): Corse di monoposto su 11 circuiti, contro il tempo o tre avversari. (Riflessi)
 - [PB Friendly Grid](https://pocketbench.github.io/pwa-griglia/): Il rompicapo dei numeri 1-9 con un compagno che ti insegna le tecniche. (Rompicapo)
 - [PB Gear Workshop](https://pocketbench.github.io/pwa-ingranaggi/): Ruote dentate, velocità e forza: la meccanica per bambini, livelli infiniti. (Rompicapo)
 - [PB Friendly Pairs](https://pocketbench.github.io/pwa-memory-game/): Gioco delle coppie a carte: animali, vegetali, veicoli e aerei. (Carte, anche in due)
@@ -47,7 +48,8 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Giochi educativi online](https://pocketbench.github.io/raccolte/giochi-educativi/): Giochi gratuiti nel browser per montare ingranaggi, completare sequenze e disegnare figure allo specchio.
 - [PB Aquarium, un acquario virtuale illustrato](https://pocketbench.github.io/giochi/acquario-amico/): Allestisci un acquario virtuale nel browser. Dai da mangiare ai pesci, pulisci le alghe e aggiungi piante e arredi. Si gioca gratis e senza fretta.
 - [PB Realistic Aquarium, un acquario virtuale con piante fotografiche](https://pocketbench.github.io/giochi/acquario-realistico/): Cura un acquario virtuale nel browser con piante ottenute da fotografie. Dai da mangiare ai pesci e osserva le piante muoversi nella corrente.
-- [PB Valle Verde GP: corse arcade a Valle Verde](https://pocketbench.github.io/giochi/cordolo-gp/): Guida una monoposto per tre giri su undici circuiti originali. Corri contro il cronometro o sfida tre avversari del computer. Prova la visuale dall’abitacolo.
+- [Gran Turismo, gare arcade con meteo variabile](https://pocketbench.github.io/giochi/gran-turismo/): Corri per un giro contro tre rivali del computer su quattro circuiti originali. Dal box puoi osservare la vettura, scegliere la pista e provare scenari di sole, pioggia o neve.
+- [Grand Prix: corse arcade a Valle Verde](https://pocketbench.github.io/giochi/grand-prix/): Guida una monoposto per tre giri su undici circuiti originali. Corri contro il cronometro o sfida tre avversari del computer. Prova la visuale dall’abitacolo.
 - [Gioco degli ingranaggi online](https://pocketbench.github.io/giochi/gioco-ingranaggi/): Collega ruote dentate per far girare una macchina o sollevare un peso. Un gioco gratuito nel browser dai 5 anni, con sfide di meccanica.
 - [PB House in Pieces, puzzle di piantine](https://pocketbench.github.io/giochi/casa-a-pezzi/): Esplora tre città e ricomponi villette su più piani, ville e case a corte. Genera piantine senza fine, da 4 a 12 pezzi.
 - [Scopa online contro il computer](https://pocketbench.github.io/giochi/scopa-online/): Gioca gratis a Scopa nel browser, contro il computer o in due sullo stesso dispositivo. Impara le prese con una partita guidata.
@@ -64,12 +66,13 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Informativa sulla privacy di PB Briscola](https://pocketbench.github.io/pwa-briscola/privacy.html)
 - [Informativa sulla privacy di PB Hold the Load](https://pocketbench.github.io/pwa-capomastro/privacy.html)
 - [Informativa sulla privacy di PB Who Could It Be?](https://pocketbench.github.io/pwa-chi-sara/privacy.html)
-- [Informativa sulla privacy di PB Valle Verde GP](https://pocketbench.github.io/pwa-cordolo-gp/privacy.html)
 - [Informativa sulla privacy di PB Race Home](https://pocketbench.github.io/pwa-corsa-a-casa/privacy.html)
 - [Informativa sulla privacy di PB Friendly Pet](https://pocketbench.github.io/pwa-cuccioli/privacy.html)
 - [Informativa sulla privacy di PB Checkers](https://pocketbench.github.io/pwa-dama/privacy.html)
 - [Informativa sulla privacy di PB Tell Me, Tell You](https://pocketbench.github.io/pwa-domande-da-raccontare/privacy.html)
 - [Informativa sulla privacy di PB Friendly Fleet](https://pocketbench.github.io/pwa-flotta/privacy.html)
+- [Informativa sulla privacy di Gran Turismo](https://pocketbench.github.io/pwa-gran-turismo/privacy.html)
+- [Informativa sulla privacy di Grand Prix](https://pocketbench.github.io/pwa-grand-prix/privacy.html)
 - [Informativa sulla privacy di PB Friendly Grid](https://pocketbench.github.io/pwa-griglia/privacy.html)
 - [Informativa sulla privacy di PB Gear Workshop](https://pocketbench.github.io/pwa-ingranaggi/privacy.html)
 - [Informativa sulla privacy di PB Friendly Pairs](https://pocketbench.github.io/pwa-memory-game/privacy.html)

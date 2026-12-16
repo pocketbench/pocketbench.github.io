@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pocketbench.github.io/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pocketbench.github.io/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-acquario/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-artificiere/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-briscola/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-capomastro/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-chi-sara/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://pocketbench.github.io/pwa-cordolo-gp/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-corsa-a-casa/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-cuccioli/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-dama/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-domande-da-raccontare/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-flotta/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://pocketbench.github.io/pwa-gran-turismo/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://pocketbench.github.io/pwa-grand-prix/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-griglia/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-ingranaggi/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/pwa-memory-game/</loc><lastmod>2026-12-13</lastmod></url>
@@ -37,11 +38,11 @@
   <url><loc>https://pocketbench.github.io/pwa-tris/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://pocketbench.github.io/giochi/acquario-amico/</loc></url>
   <url><loc>https://pocketbench.github.io/giochi/acquario-realistico/</loc></url>
-  <url><loc>https://pocketbench.github.io/giochi/cordolo-gp/</loc></url>
+  <url><loc>https://pocketbench.github.io/giochi/gran-turismo/</loc></url>
+  <url><loc>https://pocketbench.github.io/giochi/grand-prix/</loc></url>
   <url><loc>https://pocketbench.github.io/giochi/gioco-ingranaggi/</loc></url>
   <url><loc>https://pocketbench.github.io/giochi/casa-a-pezzi/</loc></url>
   <url><loc>https://pocketbench.github.io/giochi/scopa-online/</loc></url>
   <url><loc>https://pocketbench.github.io/raccolte/giochi-di-carte/</loc></url>
   <url><loc>https://pocketbench.github.io/raccolte/giochi-educativi/</loc></url>
-  <url><loc>https://pocketbench.github.io/officina-gt/</loc></url>
 </urlset>
