@@ -97,3 +97,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Informativa sulla privacy di PB Mixing Tray](https://pocketbench.github.io/pwa-tavolozza/privacy.html)
 - [Informativa sulla privacy di PB Italian Bingo](https://pocketbench.github.io/pwa-tombola/privacy.html)
 - [Informativa sulla privacy di PB Tic-Tac-Toe](https://pocketbench.github.io/pwa-tris/privacy.html)
+
+- [Taglia la Corda](https://pocketbench.github.io/pwa-taglia-la-corda/): Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati. (Rompicapo)
+- [Taglia la Corda, il rompicapo dei biscotti](https://pocketbench.github.io/giochi/taglia-la-corda/): Taglia le corde, sfrutta l’oscillazione e fai acchiappare il biscotto al tuo animaletto. Scegli fra quattro personaggi e gioca a scene generate con difficoltà adattiva.
+- [Informativa sulla privacy di Taglia la Corda](https://pocketbench.github.io/pwa-taglia-la-corda/privacy.html)

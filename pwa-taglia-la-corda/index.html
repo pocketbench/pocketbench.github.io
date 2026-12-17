@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it" data-version="1.0.0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172c2a">
+  <title>Taglia la Corda · gioco gratis nel browser</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/main.css" />
+    <link rel="canonical" href="https://pocketbench.github.io/pwa-taglia-la-corda/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pocketbench · Giochi" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="Taglia la Corda · gioco gratis nel browser" />
+    <meta property="og:description" content="Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati." />
+    <meta property="og:url" content="https://pocketbench.github.io/pwa-taglia-la-corda/" />
+    <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-taglia-la-corda-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Taglia la Corda · gioco gratis nel browser" />
+    <meta name="twitter:description" content="Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati." />
+    <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-taglia-la-corda-1.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Taglia la Corda","description":"Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati.","url":"https://pocketbench.github.io/pwa-taglia-la-corda/","image":"https://pocketbench.github.io/vetrina/pwa-taglia-la-corda-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Rompicapo","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+  </head>
+<body>
+  <header>
+    <div><button id="exit" type="button" hidden>←</button><h1 id="heading"></h1></div>
+    <nav>
+      <button id="hintBtn" type="button" aria-pressed="false" hidden>?</button>
+      <button class="tour-open" data-tour-open type="button" hidden></button>
+      <button class="manual-open" data-manual type="button"></button>
+      <button class="usab-open" data-usability type="button">Aa</button>
+    </nav>
+  </header>
+  <section id="menu" class="screen menu"><h1>Taglia la Corda</h1><p>Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati.</p></section>
+  <main id="game" class="game game--full" hidden>
+    <div id="game-area" class="game__main"><div id="field">
+      <canvas id="canvas" width="640" height="620"></canvas>
+      <div id="ropes" role="group"></div>
+      <section id="outcome" hidden aria-labelledby="outcome-title">
+        <strong id="symbol" aria-hidden="true"></strong>
+        <h2 id="outcome-title"></h2>
+        <p id="outcome-note"></p>
+        <button id="next" type="button"></button>
+      </section>
+    </div>
+    </div>
+    <div id="tour" hidden></div>
+    <footer>
+      <div class="stats"><span><span id="round-label"></span> <b id="round"></b></span><span><span id="level-label"></span> <b id="level"></b></span><span><span id="stage-label"></span> <b id="stage"></b></span></div>
+      <p id="message" aria-live="polite"></p>
+    </footer>
+  </main>
+  <dialog id="manual" class="manual">
+    <h2>Manuale</h2>
+    <p class="manual__intro">Fai arrivare il biscotto nella bocca dell’animaletto.</p>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Taglia</strong> Tocca un filo all’altezza del tratto visibile oppure fai un gesto che lo attraversa. Puoi usare anche il mouse. Con la tastiera scegli una delle corde con Tab e premi Invio. Il biscotto cade quando tagli l’ultima corda.</li><li><strong>Aspetta</strong> Con una sola corda rimasta il biscotto oscilla. Osserva un’oscillazione completa per capire quando il biscotto passa vicino alla bocca. Taglia mentre si muove verso l’animale.</li><li><strong>Prosegui</strong> La spunta conferma la presa. Usa la freccia per andare avanti.</li></ol></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Slancio</strong> Il biscotto conserva lo slancio dopo il taglio. Se parte troppo presto può cadere lontano dalla bocca. Prova a tagliare vicino al punto più basso dell’oscillazione.</li><li><strong>Partita</strong> Prendi il biscotto in tutte le scene della partita.</li></ul></section>
+    <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Come trovo un consiglio?</summary><p>Tocca il punto interrogativo per vedere la corda da tenere e la traiettoria.</p></details><details class="manual__qa"><summary>Quando aumenta la difficoltà?</summary><p>Dopo due vittorie alla stessa difficoltà.</p></details><details class="manual__qa"><summary>Quando scende?</summary><p>Dopo due sconfitte consecutive e poi a ogni sconfitta fino a una vittoria.</p></details><details class="manual__qa"><summary>Quante partite ci sono?</summary><p>Le scene sono generate mentre giochi. Cambiano la posizione delle corde e della bocca, e una partita può avere più scene. Il gioco conserva la difficoltà raggiunta sul dispositivo.</p></details></section>
+    <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
+  <dialog id="usab" class="usab"></dialog>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
