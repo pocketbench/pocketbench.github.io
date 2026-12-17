@@ -4,7 +4,7 @@
   const views = {
     fixed: {
       image: 'dall-alto.jpg', alt: 'La pista di Valle Verde e le monoposto viste dall’alto.',
-      caption: 'La mappa mantiene lo stesso orientamento, anche quando cambi direzione.',
+      caption: 'La telecamera guarda la pista in verticale a 90° e mostra la monoposto solo dall’alto.',
     },
     follow: {
       image: 'inseguimento.jpg', alt: 'La pista e le monoposto sono viste dall’alto nella direzione di marcia.',
@@ -16,7 +16,7 @@
     },
     highChase: {
       image: 'inseguimento-alto.jpg', alt: 'La monoposto verde nella parte bassa dello schermo si avvicina alla curva.',
-      caption: 'La telecamera segue la monoposto dall’alto, con più spazio davanti per leggere la curva.',
+      caption: 'La telecamera segue la monoposto da molto in alto, leggermente arretrata per mostrare parte del retro.',
     },
     cockpit: {
       image: 'abitacolo.png', alt: 'La pista e le monoposto rivali viste dall’abitacolo a Porto Azzurro.',
