@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-version="1.0.0">
+<html lang="it" data-version="1.2.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
     <meta name="twitter:title" content="Gran Turismo · gioco gratis nel browser" />
     <meta name="twitter:description" content="Corri contro tre rivali su quattro circuiti originali. Scegli il meteo e guida con tastiera, pedali, volante o pad." />
     <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-gran-turismo-1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Gran Turismo","description":"Corri contro tre rivali su quattro circuiti originali. Scegli il meteo e guida con tastiera, pedali, volante o pad.","url":"https://pocketbench.github.io/pwa-gran-turismo/","image":"https://pocketbench.github.io/vetrina/pwa-gran-turismo-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.0.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Gran Turismo","description":"Corri contro tre rivali su quattro circuiti originali. Scegli il meteo e guida con tastiera, pedali, volante o pad.","url":"https://pocketbench.github.io/pwa-gran-turismo/","image":"https://pocketbench.github.io/vetrina/pwa-gran-turismo-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
   </head>
 <body>
 <main id="garage">
@@ -30,7 +30,7 @@
 <section class="stage" aria-labelledby="stage-title">
   <img id="fallback" hidden data-alt="photo" alt="Studio fotografico della Delta rossa nel box">
   <canvas id="viewport" role="img" aria-label="Modello tridimensionale della Delta, ruotabile trascinando"></canvas>
-  <div class="weather" aria-hidden="true"></div>
+  <canvas class="weather" aria-hidden="true" hidden></canvas>
   <div class="caption" aria-live="polite">
     <span class="eyebrow" id="view-label">Box · Modello 3D</span>
     <h2 id="stage-title">Lancia Delta</h2>
@@ -53,7 +53,7 @@
 </main>
 <section id="race-screen" class="game--full" data-label="race" aria-label="Gara" hidden>
   <div id="race-view" class="game__main"></div>
-  <div class="race-weather" aria-hidden="true"></div>
+  <canvas class="race-weather" aria-hidden="true" hidden></canvas>
   <div class="race-hud">
     <div class="race-summary">
       <strong id="race-name"></strong>
@@ -114,7 +114,7 @@
     <h2>Manuale</h2>
     <p class="manual__intro">Gran Turismo è una gara arcade di un giro. Scegli un circuito e uno scenario e affronta tre rivali del computer.</p>
     <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Scegli pista e meteo</strong> Apri la vista pista, scegli il circuito e lo scenario, quindi premi Inizia gara.</li><li><strong>Guida con due pollici</strong> Tieni premuto il gas o il freno a sinistra. Sterza con le frecce a destra. Dal menu di pausa puoi sostituire le frecce con il volante.</li><li><strong>Prova il pad a un dito</strong> Parti dal centro. Trascina verso di te per accelerare, in avanti per frenare e di lato per sterzare.</li></ol></section>
-    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Pioggia e neve</strong> Inizia a frenare prima della curva. Il fondo scivoloso allunga la frenata e riduce l’aderenza.</li><li><strong>Fuori pista</strong> Usa il pulsante con la freccia circolare per rimettere la vettura in pista.</li></ul></section>
+    <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Pioggia e neve</strong> Inizia a frenare prima della curva. Il fondo scivoloso allunga la frenata e riduce l’aderenza.</li><li><strong>Nebbia</strong> Rallenta per vedere la curva in tempo. L’asfalto resta asciutto.</li><li><strong>Fuori pista</strong> Usa il pulsante con la freccia circolare per rimettere la vettura in pista.</li></ul></section>
     <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Posso usare la tastiera?</summary><p>Sì, usa WASD o le frecce per guidare. Premi Esc per mettere in pausa o riprendere.</p></details><details class="manual__qa"><summary>A cosa serve l’assistenza?</summary><p>Aiuta a seguire la pista. Puoi regolarla dal pannello di pausa.</p></details><details class="manual__qa"><summary>Come ripeto una gara?</summary><p>Premi Ricomincia dal pannello di pausa o dopo il traguardo.</p></details><details class="manual__qa"><summary>Posso guidare senza grafica 3D?</summary><p>Il gioco passa alla visuale 2D quando il dispositivo non può usare WebGL.</p></details></section>
     <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
 <dialog id="usab" class="usab"></dialog>

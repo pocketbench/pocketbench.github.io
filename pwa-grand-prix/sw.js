@@ -2,7 +2,7 @@
 // sostituendo prefisso, versione ed elenco dei file da tenere in cache.
 // Il dominio è condiviso con gli altri giochi: si cancellano solo le cache di questo gioco (prefisso).
 const PREFIX = 'grand-prix-';
-const CACHE = `${PREFIX}dece32a06e`;
+const CACHE = `${PREFIX}5f9747f761`;
 const ASSETS = ["./","./css/main.css","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./js/main.js","./manifest.webmanifest","./vetrina/abitacolo.png","./vetrina/dall-alto.jpg","./vetrina/inclinata.jpg","./vetrina/index.html","./vetrina/inseguimento-alto.jpg","./vetrina/inseguimento.jpg","./vetrina/vetrina.css","./vetrina/vetrina.js"];
 
 self.addEventListener('install', (event) => {
