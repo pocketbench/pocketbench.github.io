@@ -2,7 +2,7 @@
 // sostituendo prefisso, versione ed elenco dei file da tenere in cache.
 // Il dominio è condiviso con gli altri giochi: si cancellano solo le cache di questo gioco (prefisso).
 const PREFIX = 'chi-cerca-trova-';
-const CACHE = `${PREFIX}0fe0074be0`;
+const CACHE = `${PREFIX}8dcbceab31`;
 const ASSETS = ["./","./assets/borgo.png","./assets/cane.png","./assets/gatto.png","./assets/giardino.png","./css/main.css","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon.svg","./index.html","./js/main.js","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {
