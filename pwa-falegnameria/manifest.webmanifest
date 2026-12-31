@@ -1,0 +1,19 @@
+{
+  "name": "PB Sawdust Workshop",
+  "short_name": "PB Sawdust",
+  "description": "Compra il legno, prepara l'elenco delle misure e taglia pannelli e travi.",
+  "lang": "it",
+  "id": "./",
+  "categories": ["games"],
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3ece0",
+  "theme_color": "#4a2f1b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
