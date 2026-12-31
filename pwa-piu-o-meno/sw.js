@@ -1,8 +1,8 @@
-// Service worker: modello unico per tutti i giochi, scripts/build.js lo scrive in dist/<id>/sw.js
+// Service worker: modello unico per tutti i giochi, tools/admin-app/build.js lo scrive in dist/<id>/sw.js
 // sostituendo prefisso, versione ed elenco dei file da tenere in cache.
 // Il dominio è condiviso con gli altri giochi: si cancellano solo le cache di questo gioco (prefisso).
 const PREFIX = 'piu-o-meno-';
-const CACHE = `${PREFIX}b498a22794`;
+const CACHE = `${PREFIX}33078fc558`;
 const ASSETS = ["./","./css/main.css","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-maskable.svg","./icons/icon.svg","./index.html","./js/main.js","./manifest.webmanifest"];
 
 self.addEventListener('install', (event) => {

@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="it" data-version="1.9.1">
+<html lang="it" data-version="1.14.2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101611">
   <meta name="description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.">
-  <title>Grand Prix · gioco gratis nel browser</title>
+  <title>PB Grand Prix · gioco gratis nel browser</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
@@ -14,20 +14,20 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pocketbench · Giochi" />
     <meta property="og:locale" content="it_IT" />
-    <meta property="og:title" content="Grand Prix · gioco gratis nel browser" />
+    <meta property="og:title" content="PB Grand Prix · gioco gratis nel browser" />
     <meta property="og:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
     <meta property="og:url" content="https://pocketbench.github.io/pwa-grand-prix/" />
     <meta property="og:image" content="https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Grand Prix · gioco gratis nel browser" />
+    <meta name="twitter:title" content="PB Grand Prix · gioco gratis nel browser" />
     <meta name="twitter:description" content="Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo." />
     <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"Grand Prix","description":"Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.","url":"https://pocketbench.github.io/pwa-grand-prix/","image":"https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.9.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"PB Grand Prix","description":"Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.","url":"https://pocketbench.github.io/pwa-grand-prix/","image":"https://pocketbench.github.io/vetrina/pwa-grand-prix-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Riflessi","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"1.14.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
   </head>
 <body>
-  <main id="game" class="game game--full" aria-label="Grand Prix">
+  <main id="game" class="game game--full" aria-label="PB Grand Prix">
     <header class="topbar game__bar">
-      <div class="brand">GRAND <span>PRIX</span></div>
+      <div class="brand">PB GRAND <span>PRIX</span></div>
       <div class="telemetry">
         <div class="lap-hud" id="lap-hud"><span data-text="lap"></span><strong id="lap"></strong><span class="lap-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <div id="position-box" hidden><span data-text="position"></span><strong id="position"></strong></div>
@@ -44,10 +44,7 @@
         <canvas id="map" width="288" height="176" data-label="minimap"></canvas>
         <span id="track-name" class="track-name"></span>
       </aside>
-      <div class="speed" data-label="speed">
-        <div><strong id="speed"></strong><span>KM/H</span></div>
-        <div class="speed-bar" aria-hidden="true"><i id="speed-fill"></i></div>
-      </div>
+      <div id="race-dashboard"></div>
       <div id="countdown" class="countdown" aria-hidden="true"></div>
       <div id="notice" class="notice" role="status"></div>
       <div id="controls" class="controls" data-mode="arrows" data-label="controls" hidden>
@@ -67,7 +64,7 @@
         </button>
       </div>
     </div>
-    <section id="menu" class="screen menu"><h1>Grand Prix</h1><p>Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.</p></section>
+    <section id="menu" class="screen menu"><h1>PB Grand Prix</h1><p>Corri su undici circuiti originali per tre giri contro il cronometro o tre monoposto del computer. Scegli comandi e visuale, anche dall’abitacolo.</p></section>
     <section id="tour" hidden></section>
   </main>
   <dialog id="usab" class="usab"></dialog>

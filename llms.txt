@@ -6,11 +6,11 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 
 ## Giochi
 
-- [Chi cerca trova](https://pocketbench.github.io/pwa-chi-cerca-trova/): Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro. (Rompicapo)
 - [PB Aquarium](https://pocketbench.github.io/pwa-acquario/): Un acquario da curare con calma: pesci, piante, perle. Niente sconfitte. (Rompicapo)
 - [PB Deminer](https://pocketbench.github.io/pwa-artificiere/): Evita le mine: un compagno simpatico ti insegna a ragionare. (Rompicapo)
 - [PB Briscola](https://pocketbench.github.io/pwa-briscola/): La briscola con un compagno simpatico che ti insegna a giocare e a contare. (Carte, anche in due)
 - [PB Hold the Load](https://pocketbench.github.io/pwa-capomastro/): Progetta travi in legno e prova il carico: il calcolo vero, livelli infiniti. (Rompicapo)
+- [PB Find the Pets](https://pocketbench.github.io/pwa-chi-cerca-trova/): Cerca gatti e cani in grandi tavole illustrate, con calma e senza cronometro. (Rompicapo)
 - [PB Who Could It Be?](https://pocketbench.github.io/pwa-chi-sara/): Scopri chi è con domande sì/no e impara a ragionare con le probabilità. (Deduzione, anche in due)
 - [PB Race Home](https://pocketbench.github.io/pwa-corsa-a-casa/): Dado e pedine: porta le tue quattro pedine a casa, con un compagno simpatico. (Da tavolo, anche in due)
 - [La Corte del Torrente](https://pocketbench.github.io/pwa-corte-del-torrente/): Esplora la cascina, raccogli materiali e ripara il primo tetto. (Rompicapo)
@@ -19,8 +19,8 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [PB Tell Me, Tell You](https://pocketbench.github.io/pwa-domande-da-raccontare/): Carte-domanda per chiacchierare insieme, grandi e piccoli, senza punteggio. (Ricordi, anche in due)
 - [PB Sawdust Workshop](https://pocketbench.github.io/pwa-falegnameria/): Compra il legno, taglia pannelli e travi e montali in 3D con colla e viti. (Rompicapo)
 - [PB Friendly Fleet](https://pocketbench.github.io/pwa-flotta/): Affonda la flotta nemica: un compagno simpatico ti insegna a ragionare. (Deduzione, anche in due)
-- [Gran Turismo](https://pocketbench.github.io/pwa-gran-turismo/): Gare arcade su quattro circuiti, con meteo e tre rivali. (Riflessi)
-- [Grand Prix](https://pocketbench.github.io/pwa-grand-prix/): Corse di monoposto su 11 circuiti, contro il tempo o tre avversari. (Riflessi)
+- [PB Touring Car Racing](https://pocketbench.github.io/pwa-gran-turismo/): Gare arcade su quattro circuiti, con meteo e tre rivali. (Riflessi)
+- [PB Grand Prix](https://pocketbench.github.io/pwa-grand-prix/): Corse di monoposto su 11 circuiti, contro il tempo o tre avversari. (Riflessi)
 - [PB Friendly Grid](https://pocketbench.github.io/pwa-griglia/): Il rompicapo dei numeri 1-9 con un compagno che ti insegna le tecniche. (Rompicapo)
 - [PB Gear Workshop](https://pocketbench.github.io/pwa-ingranaggi/): Ruote dentate, velocità e forza: la meccanica per bambini, livelli infiniti. (Rompicapo)
 - [PB Friendly Pairs](https://pocketbench.github.io/pwa-memory-game/): Gioco delle coppie a carte: animali, vegetali, veicoli e aerei. (Carte, anche in due)
@@ -68,6 +68,7 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Informativa sulla privacy di PB Deminer](https://pocketbench.github.io/pwa-artificiere/privacy.html)
 - [Informativa sulla privacy di PB Briscola](https://pocketbench.github.io/pwa-briscola/privacy.html)
 - [Informativa sulla privacy di PB Hold the Load](https://pocketbench.github.io/pwa-capomastro/privacy.html)
+- [Informativa sulla privacy di PB Find the Pets](https://pocketbench.github.io/pwa-chi-cerca-trova/privacy.html)
 - [Informativa sulla privacy di PB Who Could It Be?](https://pocketbench.github.io/pwa-chi-sara/privacy.html)
 - [Informativa sulla privacy di PB Race Home](https://pocketbench.github.io/pwa-corsa-a-casa/privacy.html)
 - [Informativa sulla privacy di La Corte del Torrente](https://pocketbench.github.io/pwa-corte-del-torrente/privacy.html)
@@ -76,8 +77,8 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Informativa sulla privacy di PB Tell Me, Tell You](https://pocketbench.github.io/pwa-domande-da-raccontare/privacy.html)
 - [Informativa sulla privacy di PB Sawdust Workshop](https://pocketbench.github.io/pwa-falegnameria/privacy.html)
 - [Informativa sulla privacy di PB Friendly Fleet](https://pocketbench.github.io/pwa-flotta/privacy.html)
-- [Informativa sulla privacy di Gran Turismo](https://pocketbench.github.io/pwa-gran-turismo/privacy.html)
-- [Informativa sulla privacy di Grand Prix](https://pocketbench.github.io/pwa-grand-prix/privacy.html)
+- [Informativa sulla privacy di PB Touring Car Racing](https://pocketbench.github.io/pwa-gran-turismo/privacy.html)
+- [Informativa sulla privacy di PB Grand Prix](https://pocketbench.github.io/pwa-grand-prix/privacy.html)
 - [Informativa sulla privacy di PB Friendly Grid](https://pocketbench.github.io/pwa-griglia/privacy.html)
 - [Informativa sulla privacy di PB Gear Workshop](https://pocketbench.github.io/pwa-ingranaggi/privacy.html)
 - [Informativa sulla privacy di PB Friendly Pairs](https://pocketbench.github.io/pwa-memory-game/privacy.html)
@@ -101,7 +102,3 @@ Ogni gioco si apre dal proprio indirizzo, si può installare come app e ha testo
 - [Informativa sulla privacy di PB Mixing Tray](https://pocketbench.github.io/pwa-tavolozza/privacy.html)
 - [Informativa sulla privacy di PB Italian Bingo](https://pocketbench.github.io/pwa-tombola/privacy.html)
 - [Informativa sulla privacy di PB Tic-Tac-Toe](https://pocketbench.github.io/pwa-tris/privacy.html)
-
-- [Taglia la Corda](https://pocketbench.github.io/pwa-taglia-la-corda/): Taglia le corde e fai acchiappare il biscotto a quattro animaletti affamati. (Rompicapo)
-- [Taglia la Corda, il rompicapo dei biscotti](https://pocketbench.github.io/giochi/taglia-la-corda/): Taglia le corde, sfrutta l’oscillazione e fai acchiappare il biscotto al tuo animaletto. Scegli fra quattro personaggi e gioca a scene generate con difficoltà adattiva.
-- [Informativa sulla privacy di Taglia la Corda](https://pocketbench.github.io/pwa-taglia-la-corda/privacy.html)
