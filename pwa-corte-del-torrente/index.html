@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-version="3.10.1">
+<html lang="it" data-version="3.13.1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="La Corte del Torrente · gioco gratis nel browser" />
     <meta name="twitter:description" content="Esplora la cascina, raccogli materiali e ripara il primo tetto." />
     <meta name="twitter:image" content="https://pocketbench.github.io/vetrina/pwa-corte-del-torrente-1.jpg" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"La Corte del Torrente","description":"Esplora la cascina, raccogli materiali e ripara il primo tetto.","url":"https://pocketbench.github.io/pwa-corte-del-torrente/","image":"https://pocketbench.github.io/vetrina/pwa-corte-del-torrente-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Rompicapo","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"3.10.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication"],"name":"La Corte del Torrente","description":"Esplora la cascina, raccogli materiali e ripara il primo tetto.","url":"https://pocketbench.github.io/pwa-corte-del-torrente/","image":"https://pocketbench.github.io/vetrina/pwa-corte-del-torrente-1.jpg","applicationCategory":"GameApplication","operatingSystem":"Any","genre":"Rompicapo","inLanguage":["it","en"],"playMode":"SinglePlayer","isAccessibleForFree":true,"softwareVersion":"3.13.1","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Pocketbench","url":"https://pocketbench.github.io/"},"isPartOf":{"@type":"WebSite","name":"Pocketbench · Giochi","url":"https://pocketbench.github.io/"}}</script>
   </head>
 <body>
   <section id="menu" class="screen menu"><h1>La Corte del Torrente</h1><p>Esplora la cascina, raccogli materiali e ripara il primo tetto.</p></section>
@@ -30,17 +30,15 @@
       <button id="exit" type="button" data-text="menu"></button>
       <strong class="bar-title" data-text="title"></strong>
       <div class="tools">
+        <button id="current-tool" type="button" hidden></button>
+        <button id="tools-toggle" type="button" aria-expanded="false" aria-controls="tool-panel" data-label="toolsMenu"></button>
+        <div id="tool-panel" class="tool-panel" role="group" data-label="toolsMenu" hidden>
         <button type="button" data-manual>▤</button>
         <button type="button" data-usability>Aa</button>
         <button id="warehouse" type="button" data-label="warehouse">▣</button>
         <button id="fields" type="button" data-label="fieldsPanel">▦</button>
         <button id="guide" type="button" aria-pressed="false" data-label="guide">↝</button>
         <button id="hintBtn" data-hint type="button" data-label="hint">?</button>
-      </div>
-    </header>
-    <main class="game__main">
-      <div class="game__boardwrap"><canvas id="world" data-label="world"></canvas></div>
-      <div class="camera-controls" role="group" data-label="cameraControls">
         <button id="build-mode" type="button" aria-pressed="false" data-label="buildMode"></button>
         <button id="mate-mode" type="button" aria-pressed="false" data-label="mateMode"></button>
         <button id="lasso-mode" type="button" aria-pressed="false" data-label="lassoMode"></button>
@@ -50,16 +48,26 @@
         <button id="zoom-out" type="button" data-label="zoomOut">−</button>
         <button id="view-distance" type="button" data-label="viewDistance"></button>
         <button id="view-reset" type="button" data-label="resetView">↺</button>
+        </div>
       </div>
-      <section class="quest" aria-labelledby="quest-title">
+    </header>
+    <main class="game__main">
+      <div class="game__boardwrap"><canvas id="world" data-label="world"></canvas></div>
+      <div class="notices">
+      <section class="quest sr-only" aria-labelledby="quest-title">
         <h2 id="quest-title" data-text="quest"></h2>
         <p id="objective" aria-live="polite"></p>
         <p id="guide-tip" hidden data-text="controls"></p>
       </section>
+      <div id="status" class="sr-only" hidden>
+        <span id="status-text" role="status"></span>
+        <button id="status-close" type="button" data-label="close" tabindex="-1">×</button>
+      </div>
+      </div>
+      <div id="context-ring" hidden></div>
       <section id="mode-bar" class="mode-bar" hidden></section>
       <span id="crosshair" aria-hidden="true" hidden>+</span>
       <button id="return-court" type="button" data-text="returnCourt" hidden></button>
-      <p id="status" role="status"></p>
       <div class="hud">
         <div class="directions look-pad" role="group" data-label="lookPad">
           <button type="button" data-look="up" data-label="lookUp">↑</button>
@@ -74,8 +82,8 @@
           <button type="button" data-direction="right" data-label="right">→</button>
         </div>
         <div class="kit">
-          <ul id="inventory" class="inventory"></ul>
-          <button id="action" class="primary" type="button"></button>
+          <!-- Non si vede: tiene il nome dell’azione vicina per il tasto E. -->
+          <button id="action" type="button" hidden></button>
         </div>
       </div>
     </main>
@@ -83,7 +91,7 @@
   <dialog id="manual" class="manual">
     <h2>Manuale</h2>
     <p class="manual__intro">Una cascina abbandonata, un bosco e un tetto da rimettere in sesto.</p>
-    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Cammina e raccogli</strong> Muoviti con le frecce. Usa il pulsante azione o premi E. Fai doppio clic su un oggetto per selezionarlo. Tocca un animale per aprire la sua finestra. Taglia un albero per ottenere due tronchi. Raccogli una pietra vicino al torrente.</li><li><strong>Orto e torrente</strong> Dopo il tetto prepara le aiuole, scava il fosso e apri le paratoie, poi semina. Il melo ha un punto suo. Al mulino, sul torrente a sud del mercato, entra e tocca la macina per fare la farina.</li><li><strong>Raccolto e mercato</strong> Raccogli quando le piante sono mature. Al mercato puoi vendere, mangiare o ricavare semi dagli ortaggi. Con 10 monete compra il kit per il portico. Nel Magazzino, sul banco 3×3, scegli una ricetta.</li><li><strong>Fienile e animali</strong> Ripara fienile e ricoveri, nutri, abbevera e raccogli. Cane, gatto, capre ed equini ti vengono incontro: quando sono vicini toccali e scegli «Accarezza». Galline, conigli, anatre e selvatici scappano; i selvatici si prendono col Lazzo. I recinti si ridimensionano aprendoli: più grandi, più animali.</li><li><strong>Casa e cucina</strong> Dopo i ricoveri, la prima nascita e la prima raccolta dagli animali, restaura casa, cucina e dispensa con assi e monete. Cucina un uovo con un prodotto dell’orto e mangia il piatto dalla dispensa.</li><li><strong>La bacheca</strong> Dopo il restauro consegna carote, uova o assi per guadagnare monete. Puoi costruire sulle tre piazzole e raccogliere legna che ricresce nel boschetto a sud-ovest.</li><li><strong>Campi e trattore</strong> La proprietà è di 20 ettari. Con ▦ crea un campo scegliendo larghezza e lunghezza. Sali sul trattore, monta l’aratro e passa sul campo, poi la seminatrice e, quando è pronto, la raccoglitrice. Al mercato puoi vendere tutto insieme.</li><li><strong>Esplora la corte</strong> Usa porte e scale. Con Costruisci aggiungi o togli (⌫) blocchi a sud e scava: pietra nelle scorte, riempi con terra o pietra. Oltre la proprietà: boschi, colline rocciose, sabbia e acqua. «⌂ Corte» (H) riporta a casa, «Raggio» cambia la vista. Tasti: 1-9, F, X.</li></ol></section>
+    <section><h3>Le regole più importanti</h3><ol class="manual__rules"><li><strong>Cammina e raccogli</strong> Muoviti con le frecce. Premi E per l’oggetto vicino. Tocca un oggetto per vedere le sue azioni. Tocca un animale per le sue azioni. Taglia un albero per ottenere due tronchi. Raccogli una pietra vicino al torrente.</li><li><strong>Orto e torrente</strong> Dopo il tetto prepara le aiuole, scava il fosso e apri le paratoie, poi semina. Il melo ha un punto suo. Al mulino, sul torrente a sud del mercato, entra e tocca la macina per fare la farina.</li><li><strong>Raccolto e mercato</strong> Raccogli quando le piante sono mature. Al mercato puoi vendere, mangiare o ricavare semi dagli ortaggi. Con 10 monete compra il kit per il portico. Nel Magazzino, sul banco 3×3, scegli una ricetta.</li><li><strong>Fienile e animali</strong> Ripara fienile e ricoveri, nutri, abbevera e raccogli. Cane, gatto, capre ed equini ti vengono incontro: quando sono vicini toccali e scegli «Accarezza». Galline, conigli, anatre e selvatici scappano; i selvatici si prendono col Lazzo. I recinti si ridimensionano aprendoli: più grandi, più animali.</li><li><strong>Casa e cucina</strong> Dopo i ricoveri, la prima nascita e la prima raccolta dagli animali, restaura casa, cucina e dispensa con assi e monete. Cucina un uovo con un prodotto dell’orto e mangia il piatto dalla dispensa.</li><li><strong>La bacheca</strong> Dopo il restauro consegna carote, uova o assi per guadagnare monete. Puoi costruire sulle tre piazzole e raccogliere legna che ricresce nel boschetto a sud-ovest.</li><li><strong>Campi e trattore</strong> La proprietà è di 20 ettari. Con ▦ crea un campo scegliendo larghezza e lunghezza. Sali sul trattore, monta l’aratro e passa sul campo, poi la seminatrice e, quando è pronto, la raccoglitrice. Al mercato puoi vendere tutto insieme.</li><li><strong>Esplora la corte</strong> Usa porte e scale. Con Costruisci aggiungi o togli (⌫) blocchi a sud e scava: pietra nelle scorte, riempi con terra o pietra. Oltre la proprietà: boschi, colline rocciose, sabbia e acqua. «⌂ Corte» (H) riporta a casa, «Raggio» cambia la vista. Tasti: 1-9, F, X.</li></ol></section>
     <section class="manual__attention"><h3>Attenzione</h3><ul><li><strong>Attrezzi e fornace</strong> Sul banco fai piccone, ascia e pala: non si consumano. Pietra e carbone chiedono un piccone, il minerale uno di pietra. Sabbia e giacimenti stanno sottoterra lontano da casa. La fornace cuoce sabbia, minerale e terra con carbone o tronchi. Porte e scale si attraversano.</li><li><strong>Cura e nascite</strong> Riempi mangiatoia e abbeveratoio di ogni recinto o stallo della specie: in 5 secondi arrivano uova, latte o lana. Un capo in più va in macelleria. Un piccolo nasce solo con Accoppia: maschio e femmina adulti, con posto, cibo e acqua.</li><li><strong>Stalli all’aperto</strong> Stalli: 2 assi, 2 monete, massimo tre, due animali ciascuno (di più se ingranditi). «Sposta» in alto: premi un recinto, uno stallo o un oggetto, trascina il contorno verde e rilascia, col contenuto. Un animale si trascina nel ricovero o in uno stallo. Le cure sono quelle del ricovero.</li><li><strong>Acqua e crescita</strong> L’acqua segue i tratti scavati verso valle. Se chiudi una paratoia, la crescita si ferma fino a quando riapri il passaggio.</li><li><strong>Distanza</strong> Avvicinati a un oggetto finché il pulsante mostra il nome dell’azione. Gli edifici e il torrente fermano il personaggio. Per raggiungere il banco, entra nella corte dal sentiero.</li><li><strong>Ricetta del tetto</strong> Il banco trasforma un tronco in due assi. Usa il banco due volte, poi raggiungi il punto indicato vicino alla casa con quattro assi e una pietra.</li></ul></section>
     <section><h3>Domande e risposte</h3><details class="manual__qa"><summary>Dove sono gli animali?</summary><p>Nei ricoveri all’aperto, a sud della corte, dopo aver riparato il fienile.</p></details><details class="manual__qa"><summary>Come cambio visuale?</summary><p>Su computer usa Shift e frecce per guardarti attorno. Su telefono e tablet usa il pad sinistro per guardare e quello destro per camminare. Puoi anche trascinare la scena. Usa ◉ o V per cambiare visuale, + e −, rotella o pizzico per lo zoom, ↺ o 0 per ripristinare.</p></details><details class="manual__qa"><summary>Cosa posso vendere?</summary><p>Al mercato puoi vendere uova, lana, latte e carne. Ogni ricovero costruito conserva almeno un maschio e una femmina.</p></details><details class="manual__qa"><summary>Come continuo la prossima volta?</summary><p>Premi Riprendi su questo dispositivo. Il gioco salva posizione, inventario e lavori dopo ogni azione e quando torni al menu.</p></details><details class="manual__qa"><summary>Dove devo andare?</summary><p>L’oggetto da usare viene evidenziato. Apri Consiglio per rivedere il passo e Guida prima partita per vedere i comandi.</p></details><details class="manual__qa"><summary>Posso tornare nel bosco dopo la riparazione?</summary><p>Sì, puoi esplorare la mappa, tagliare altri alberi e usare il banco da lavoro. I ceppi indicano dove hai già raccolto legna.</p></details><details class="manual__qa"><summary>Come cambio la grandezza del gioco?</summary><p>Apri Aa dal menu o dalla barra. Puoi regolare il testo e la scena separatamente oppure aumentare il contrasto tra acqua e prato.</p></details></section>
     <button type="button" class="manual__close" data-manual-close>Chiudi</button></dialog>
@@ -120,7 +128,6 @@
         <button id="animal-zoom-out" type="button" data-label="zoomAnimalOut">−</button>
       </div>
     </div>
-    <div id="animal-actions"></div>
     <form method="dialog"><button class="panel-close" type="submit" data-label="close">×</button></form>
   </dialog>
   <script defer src="js/main.js"></script>
